@@ -134,7 +134,7 @@ export function UsageDashboardCard({ models, stats }: UsageDashboardCardProps) {
     : 0;
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-white/10 dark:bg-[#0D111A]">
+    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-white/10 dark:bg-[#0D111A] sm:p-5">
       <div className="flex items-center justify-between text-xs">
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">Live Catalog</span>
         <span className="text-zinc-500 dark:text-zinc-400">
@@ -143,22 +143,22 @@ export function UsageDashboardCard({ models, stats }: UsageDashboardCardProps) {
       </div>
 
       {/* 3 KPI Summary Tiles */}
-      <div className="mt-4 grid grid-cols-3 gap-4">
+      <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-4">
         <div>
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400">Requests / wk</div>
-          <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-[11px]">Requests / wk</div>
+          <div className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-zinc-900 dark:text-white sm:text-lg">
             {totals.weeklyRequests > 0 ? formatTokensCompact(totals.weeklyRequests) : '—'}
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400">Tokens / wk</div>
-          <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-[11px]">Tokens / wk</div>
+          <div className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-zinc-900 dark:text-white sm:text-lg">
             {totals.weeklyTokens > 0 ? formatTokensCompact(totals.weeklyTokens) : '—'}
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400">ZDR ready</div>
-          <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="text-[10px] text-zinc-500 dark:text-zinc-400 sm:text-[11px]">ZDR ready</div>
+          <div className="mt-0.5 font-mono text-[15px] font-semibold tabular-nums text-zinc-900 dark:text-white sm:text-lg">
             {stats?.zdrCount !== undefined ? stats.zdrCount.toLocaleString() : '—'}
           </div>
         </div>

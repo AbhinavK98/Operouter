@@ -65,7 +65,7 @@ export function CommandPalette({ open, onClose, models }: CommandPaletteProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]">
+        <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[6vh] sm:px-4 sm:pt-[14vh]">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -173,7 +173,7 @@ export function CommandPalette({ open, onClose, models }: CommandPaletteProps) {
                   Chat Playground
                 </button>
               </div>
-              <span className="inline-flex items-center gap-1">
+              <span className="hidden items-center gap-1 sm:inline-flex">
                 <Terminal className="h-3 w-3" />
                 ↑↓ to navigate, ↵ to open
               </span>

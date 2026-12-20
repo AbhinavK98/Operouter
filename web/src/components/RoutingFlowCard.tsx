@@ -116,7 +116,7 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
   }, [targets]);
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-white/10 dark:bg-[#0D0E12]">
+    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 dark:border-white/10 dark:bg-[#0D0E12] sm:p-5">
       <div className="mb-3 flex items-center justify-between font-mono text-xs text-zinc-500 dark:text-zinc-400">
         <span>
           model: <span className="text-zinc-800 dark:text-zinc-200">&quot;openrouter/auto&quot;</span>
@@ -132,7 +132,7 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
         <div className="relative grid grid-cols-12 items-center gap-2">
           {/* Left + Center Fast Animated Bezier Routing SVG */}
           <svg
-            className="col-span-6 h-[232px] w-full sm:col-span-6"
+            className="col-span-5 h-[220px] w-full sm:col-span-6 sm:h-[232px]"
             viewBox="0 0 280 232"
             fill="none"
             aria-hidden="true"
@@ -201,16 +201,16 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
           </svg>
 
           {/* Right: Sleek pill-shaped clickable real live models matching openrouter.ai */}
-          <div className="col-span-6 flex h-[232px] flex-col justify-between py-2 sm:col-span-6">
+          <div className="col-span-7 flex h-[220px] flex-col justify-between py-2 sm:col-span-6 sm:h-[232px]">
             {targets.map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-2.5">
+              <div key={t.id} className="flex items-center justify-between gap-1.5 sm:gap-2.5">
                 <Link
                   to={`/models/${t.modelId}`}
-                  className="group flex min-w-0 flex-1 items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 transition-colors hover:border-[var(--brand-border)] hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06]"
+                  className="group flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 transition-colors hover:border-[var(--brand-border)] hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] sm:gap-2 sm:px-3"
                 >
                   <SmallGlyph glyph={t.glyph} color={t.accent} />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-medium text-zinc-900 group-hover:underline dark:text-zinc-100">
+                    <div className="truncate text-[11px] font-medium text-zinc-900 group-hover:underline dark:text-zinc-100 sm:text-xs">
                       {t.shortName}
                     </div>
                   </div>
@@ -218,7 +218,7 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
                     {formatPricePerMillion(t.pricePerMillion)}
                   </span>
                 </Link>
-                <span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                <span className="w-8 shrink-0 text-right font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400 sm:w-9 sm:text-xs">
                   {t.weightPct}%
                 </span>
               </div>

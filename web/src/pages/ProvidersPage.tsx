@@ -94,14 +94,14 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
         {/* Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-zinc-400" />
+            <div className="relative w-full sm:w-56">
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-zinc-400 sm:top-2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search providers..."
-                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
+                className="h-9 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100 sm:h-8"
               />
             </div>
 

@@ -427,8 +427,31 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
         </div>
       </div>
 
+      {/* Mobile Horizontal Section Jump Strip */}
+      <div className="sticky top-14 z-20 flex items-center gap-1.5 overflow-x-auto border-b border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-white/[0.08] dark:bg-[#07090E]/95 lg:hidden">
+        {sections.map((s) => {
+          const Icon = s.icon;
+          const active = activeSection === s.id;
+          return (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              onClick={() => setActiveSection(s.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                active
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                  : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{s.label}</span>
+            </a>
+          );
+        })}
+      </div>
+
       {/* Main 2-Column Layout */}
-      <div className="mx-auto grid max-w-[1280px] gap-8 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[200px_1fr]">
+      <div className="mx-auto grid max-w-[1280px] gap-8 px-4 pb-20 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[200px_1fr]">
         {/* Left Sticky Sidebar */}
         <aside className="hidden lg:block">
           <nav aria-label="Rankings page sections" className="sticky top-20 space-y-1">

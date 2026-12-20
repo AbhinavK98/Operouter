@@ -118,7 +118,7 @@ export function ProviderFailoverCard({
   const activeCol = Math.min(cursor, TOTAL_BLOCKS - 1);
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-white/10 dark:bg-[#0A0E17]">
+    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 dark:border-white/10 dark:bg-[#0A0E17] sm:p-5">
       <div className="mb-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-medium text-zinc-900 dark:text-zinc-200">
           <span>Providers</span>
@@ -183,7 +183,7 @@ export function ProviderFailoverCard({
                 </div>
 
                 <div
-                  className="grid gap-1"
+                  className="grid gap-[2px] sm:gap-1"
                   style={{ gridTemplateColumns: `repeat(${TOTAL_BLOCKS}, minmax(0, 1fr))` }}
                 >
                   {pattern.split('').map((ch, colIdx) => {
@@ -205,7 +205,7 @@ export function ProviderFailoverCard({
                     return (
                       <span
                         key={colIdx}
-                        className={`h-3.5 rounded-[2.5px] transition-colors duration-150 ${colorClass}`}
+                        className={`h-3 rounded-[2px] transition-colors duration-150 sm:h-3.5 sm:rounded-[2.5px] ${colorClass}`}
                       />
                     );
                   })}
@@ -225,7 +225,7 @@ export function ProviderFailoverCard({
               </span>
             </div>
             <div
-              className="grid gap-1"
+              className="grid gap-[2px] sm:gap-1"
               style={{ gridTemplateColumns: `repeat(${TOTAL_BLOCKS}, minmax(0, 1fr))` }}
             >
               {Array.from({ length: TOTAL_BLOCKS }).map((_, colIdx) => {
@@ -234,7 +234,7 @@ export function ProviderFailoverCard({
                 return (
                   <span
                     key={colIdx}
-                    className={`h-3.5 rounded-[2.5px] transition-colors duration-150 ${
+                    className={`h-3 rounded-[2px] transition-colors duration-150 sm:h-3.5 sm:rounded-[2.5px] ${
                       !revealed
                         ? 'bg-zinc-200/70 dark:bg-white/[0.06]'
                         : isLeading

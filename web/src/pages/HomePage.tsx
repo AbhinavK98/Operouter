@@ -171,25 +171,30 @@ export function HomePage({
   return (
     <div className="bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       {/* 1. Full-Bleed Hero with Sweeping Orbital Constellation */}
-      <section className="relative min-h-[540px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#06080D] sm:min-h-[580px]">
+      <section className="relative min-h-[470px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#06080D] sm:min-h-[550px] lg:min-h-[580px]">
         <HeroOrbitStage models={models} isPaused={orbitPaused} darkMode={darkMode} />
+        {/* Extra mobile readability scrim so text pops crisply over orbit rings on phones */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-white/90 via-white/80 to-white/65 dark:from-[#06080D]/85 dark:via-[#06080D]/75 dark:to-[#06080D]/60 lg:hidden"
+        />
 
-        <div className="pointer-events-none relative z-30 mx-auto flex min-h-[540px] max-w-[1320px] items-center px-6 py-16 sm:min-h-[580px] sm:px-10">
-          <div className="pointer-events-auto max-w-lg">
-            <h1 className="text-[44px] font-bold leading-[1.03] tracking-tight text-zinc-900 dark:text-white sm:text-[58px]">
+        <div className="pointer-events-none relative z-30 mx-auto flex min-h-[470px] max-w-[1320px] items-center px-5 py-12 sm:min-h-[550px] sm:px-8 sm:py-16 lg:min-h-[580px] lg:px-10">
+          <div className="pointer-events-auto w-full max-w-lg">
+            <h1 className="text-[36px] font-bold leading-[1.04] tracking-tight text-zinc-900 dark:text-white sm:text-[48px] lg:text-[58px]">
               The future is
               <br />
               multi-model
             </h1>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-4 max-w-md text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400 sm:mt-5 sm:text-[15px]">
               Run all your AI workloads securely on one neutral platform, with the best model at
               the best intelligence per dollar.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
               <Link
                 to="/chat"
-                className="inline-flex h-10 items-center rounded-md bg-[var(--brand)] px-5 text-sm font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90"
+                className="inline-flex h-10 items-center rounded-md bg-[var(--brand)] px-4 text-sm font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90 sm:px-5"
               >
                 Open Playground
               </Link>
@@ -197,28 +202,28 @@ export function HomePage({
             </div>
 
             {/* Inline 3-column KPI strip matching openrouter.ai hero */}
-            <dl className="mt-9 flex flex-wrap items-baseline gap-9 sm:gap-12">
+            <dl className="mt-8 grid max-w-sm grid-cols-3 gap-4 sm:mt-9 sm:max-w-none sm:flex sm:flex-wrap sm:items-baseline sm:gap-12">
               <div>
-                <dd className="font-mono text-xl font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
+                <dd className="font-mono text-lg font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
                   {totalWeeklyTokens > 0
                     ? `${formatTokensCompact(totalWeeklyTokens)}+`
                     : `${stats?.freeModels ?? 0}`}
                 </dd>
-                <dt className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                <dt className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 sm:text-xs">
                   {totalWeeklyTokens > 0 ? 'weekly tokens' : 'free models'}
                 </dt>
               </div>
               <div>
-                <dd className="font-mono text-xl font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
+                <dd className="font-mono text-lg font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
                   <AnimatedNumber value={stats?.uniqueProviderCount ?? 0} suffix="+" />
                 </dd>
-                <dt className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">providers</dt>
+                <dt className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 sm:text-xs">providers</dt>
               </div>
               <div>
-                <dd className="font-mono text-xl font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
+                <dd className="font-mono text-lg font-bold tabular-nums text-zinc-900 dark:text-white sm:text-[22px]">
                   <AnimatedNumber value={stats?.totalModels ?? 0} suffix="+" />
                 </dd>
-                <dt className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">models</dt>
+                <dt className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400 sm:text-xs">models</dt>
               </div>
             </dl>
 
@@ -838,7 +843,7 @@ export function HomePage({
             </div>
             <Link
               to="/models"
-              className="inline-flex h-9 shrink-0 items-center rounded-md bg-[var(--brand)] px-4 text-xs font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90"
+              className="inline-flex h-9 w-full shrink-0 items-center justify-center rounded-md bg-[var(--brand)] px-4 text-xs font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90 sm:w-auto"
             >
               Explore live models
             </Link>

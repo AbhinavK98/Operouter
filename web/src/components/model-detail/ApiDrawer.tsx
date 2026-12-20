@@ -309,7 +309,7 @@ console.log(completion.choices[0].message.content);`,
             className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0A0E17]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-6 py-4 dark:border-white/10">
+            <div className="flex items-start justify-between gap-3 border-b border-zinc-200 px-4 py-4 dark:border-white/10 sm:gap-4 sm:px-6">
               <div>
                 <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">API</h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
@@ -328,7 +328,7 @@ console.log(completion.choices[0].message.content);`,
             </div>
 
             {/* Body */}
-            <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
+            <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5 sm:px-6">
               {/* Step 1 */}
               <section className="space-y-2.5">
                 <div className="flex items-center gap-2.5">
@@ -569,7 +569,7 @@ console.log(completion.choices[0].message.content);`,
             </div>
 
             {/* Sticky Footer */}
-            <div className="flex flex-wrap items-center gap-3 border-t border-zinc-200 px-6 py-3.5 dark:border-white/10">
+            <div className="flex flex-wrap items-center gap-3 border-t border-zinc-200 px-4 py-3.5 dark:border-white/10 sm:px-6">
               <button
                 type="button"
                 onClick={() => copy('llms', llmsTxt)}

@@ -135,7 +135,7 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-zinc-100">
+      <div className="min-h-screen overflow-x-clip bg-white text-zinc-900 dark:bg-[#07090E] dark:text-zinc-100">
         <Navbar
           darkMode={darkMode}
           onToggleDarkMode={() => setThemeMode(darkMode ? 'light' : 'dark')}

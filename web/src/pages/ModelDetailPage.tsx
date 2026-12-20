@@ -1182,10 +1182,10 @@ export function ModelDetailPage({
 
                     {reasoningEfforts.length > 0 && (
                       <span
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 text-xs text-zinc-600 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-300"
+                        className="inline-flex min-h-8 flex-wrap items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] text-zinc-600 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-300 sm:text-xs"
                         title={`Default effort: ${model.reasoningConfig?.defaultReasoningEffort ?? 'auto'}`}
                       >
-                        + Reasoning effort:{' '}
+                        + Reasoning:{' '}
                         <span className="font-mono text-[11px] text-zinc-900 dark:text-zinc-100">
                           {reasoningEfforts.join(' · ')}
                         </span>

@@ -203,14 +203,14 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
             <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
               Score Matrix ({rows.length})
             </h2>
-            <div className="relative">
+            <div className="relative w-full sm:w-56">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter models..."
-                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
+                className="h-9 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100 sm:h-8"
               />
             </div>
           </div>

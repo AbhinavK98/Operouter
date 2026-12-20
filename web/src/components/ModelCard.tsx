@@ -44,7 +44,7 @@ export function ModelCard({
 
   return (
     <div
-      className={`rounded-lg border bg-white px-5 py-4 transition-colors duration-150 dark:bg-[#0D111A] ${
+      className={`rounded-lg border bg-white px-4 py-3.5 transition-colors duration-150 dark:bg-[#0D111A] sm:px-5 sm:py-4 ${
         isCompared
           ? 'border-zinc-900 dark:border-[var(--brand)]'
           : 'border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50/70 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-[#16171B]'
@@ -120,7 +120,7 @@ export function ModelCard({
           </button>
           <a
             href={getVsCodeDeepLink(model.id)}
-            className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#18191D] dark:text-zinc-200 dark:hover:border-zinc-600"
+            className="hidden items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#18191D] dark:text-zinc-200 dark:hover:border-zinc-600 sm:inline-flex"
           >
             <Terminal className="h-3 w-3" />
             Open in VS Code
