@@ -171,7 +171,7 @@ export function HomePage({
   return (
     <div className="bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       {/* 1. Full-Bleed Hero with Sweeping Orbital Constellation */}
-      <section className="relative min-h-[470px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#06080D] sm:min-h-[550px] lg:min-h-[580px]">
+      <section className="relative min-h-[500px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#06080D] sm:min-h-[590px] lg:min-h-[640px]">
         <HeroOrbitStage models={models} isPaused={orbitPaused} darkMode={darkMode} />
         {/* Extra mobile readability scrim so text pops crisply over orbit rings on phones */}
         <div
@@ -179,7 +179,7 @@ export function HomePage({
           className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-white/90 via-white/80 to-white/65 dark:from-[#06080D]/85 dark:via-[#06080D]/75 dark:to-[#06080D]/60 lg:hidden"
         />
 
-        <div className="pointer-events-none relative z-30 mx-auto flex min-h-[470px] max-w-[1320px] items-center px-5 py-12 sm:min-h-[550px] sm:px-8 sm:py-16 lg:min-h-[580px] lg:px-10">
+        <div className="pointer-events-none relative z-30 mx-auto flex min-h-[500px] max-w-[1320px] items-center px-5 py-12 sm:min-h-[590px] sm:px-8 sm:py-16 lg:min-h-[640px] lg:px-10">
           <div className="pointer-events-auto w-full max-w-lg">
             <h1 className="text-[36px] font-bold leading-[1.04] tracking-tight text-zinc-900 dark:text-white sm:text-[48px] lg:text-[58px]">
               The future is

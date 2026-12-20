@@ -47,40 +47,40 @@ interface LabNodeDef {
 }
 
 const VIEW_W = 1440;
-const VIEW_H = 580;
+const VIEW_H = 640;
 const CX = 972;
-const CY = 290;
+const CY = 320;
 
 const HERO_RINGS: RingDef[] = [
-  { id: 'r1', rx: 132, ry: 76, durationSec: 54, direction: -1, opacity: 0.13 },
-  { id: 'r2', rx: 222, ry: 128, durationSec: 70, direction: 1, opacity: 0.11 },
-  { id: 'r3', rx: 324, ry: 186, durationSec: 88, direction: -1, opacity: 0.095 },
-  { id: 'r4', rx: 438, ry: 250, durationSec: 112, direction: 1, opacity: 0.075 },
-  { id: 'r5', rx: 566, ry: 320, durationSec: 136, direction: -1, opacity: 0.055 },
-  { id: 'r6', rx: 710, ry: 396, durationSec: 164, direction: 1, opacity: 0.038 },
+  { id: 'r1', rx: 196, ry: 114, durationSec: 180, direction: -1, opacity: 0.14 },
+  { id: 'r2', rx: 316, ry: 184, durationSec: 240, direction: 1, opacity: 0.12 },
+  { id: 'r3', rx: 448, ry: 258, durationSec: 300, direction: -1, opacity: 0.10 },
+  { id: 'r4', rx: 590, ry: 336, durationSec: 360, direction: 1, opacity: 0.08 },
+  { id: 'r5', rx: 745, ry: 420, durationSec: 440, direction: -1, opacity: 0.062 },
+  { id: 'r6', rx: 915, ry: 508, durationSec: 520, direction: 1, opacity: 0.048 },
 ];
 
 const LAB_NODES: LabNodeDef[] = [
-  { id: 'deepseek', ringId: 'r1', angleDeg: 342, provider: 'deepseek', label: 'DeepSeek', color: '#3B82F6', highlightRing: '#22D3EE', baseSatellites: 18, cloudRadius: 68, glyph: 'wave' },
-  { id: 'anthropic', ringId: 'r1', angleDeg: 52, provider: 'anthropic', label: 'Anthropic', color: '#F4F4F5', baseSatellites: 16, cloudRadius: 62, glyph: 'lambda' },
-  { id: 'google', ringId: 'r1', angleDeg: 132, provider: 'google', label: 'Google', color: '#38BDF8', baseSatellites: 16, cloudRadius: 56, glyph: 'spark' },
-  { id: 'openai', ringId: 'r2', angleDeg: 150, provider: 'openai', label: 'OpenAI', color: '#FFFFFF', highlightRing: '#22D3EE', baseSatellites: 22, cloudRadius: 76, glyph: 'burst' },
-  { id: 'mistral', ringId: 'r2', angleDeg: 102, provider: 'mistralai', label: 'Mistral', color: '#F97316', highlightRing: '#22D3EE', baseSatellites: 14, cloudRadius: 50, glyph: 'bars' },
-  { id: 'nvidia', ringId: 'r2', angleDeg: 256, provider: 'nvidia', label: 'NVIDIA', color: '#84CC16', baseSatellites: 16, cloudRadius: 60, glyph: 'orbit' },
-  { id: 'meta', ringId: 'r2', angleDeg: 212, provider: 'meta-llama', label: 'Meta', color: '#60A5FA', baseSatellites: 18, cloudRadius: 64, glyph: 'infinity' },
-  { id: 'z-ai', ringId: 'r3', angleDeg: 34, provider: 'z-ai', label: 'Z.AI', color: '#E4E4E7', baseSatellites: 14, cloudRadius: 48, glyph: 'letterZ' },
-  { id: 'xai', ringId: 'r3', angleDeg: 232, provider: 'x-ai', label: 'xAI', color: '#F4F4F5', baseSatellites: 12, cloudRadius: 44, glyph: 'slash' },
-  { id: 'qwen', ringId: 'r3', angleDeg: 312, provider: 'qwen', label: 'Qwen', color: '#A78BFA', baseSatellites: 16, cloudRadius: 52, glyph: 'hex' },
-  { id: 'reka', ringId: 'r3', angleDeg: 118, provider: 'rekaai', label: 'Reka', color: '#E5E7EB', baseSatellites: 10, cloudRadius: 36, glyph: 'diamond' },
-  { id: 'elevenlabs', ringId: 'r4', angleDeg: 136, provider: 'elevenlabs', label: 'ElevenLabs', color: '#F4F4F5', baseSatellites: 12, cloudRadius: 40, glyph: 'bars' },
-  { id: 'minimax', ringId: 'r4', angleDeg: 182, provider: 'minimax', label: 'MiniMax', color: '#22D3EE', baseSatellites: 12, cloudRadius: 40, glyph: 'pulse' },
-  { id: 'amazon', ringId: 'r4', angleDeg: 66, provider: 'amazon', label: 'Amazon', color: '#F59E0B', baseSatellites: 12, cloudRadius: 40, glyph: 'wave' },
-  { id: 'cohere', ringId: 'r4', angleDeg: 344, provider: 'cohere', label: 'Cohere', color: '#34D399', baseSatellites: 12, cloudRadius: 42, glyph: 'rings' },
-  { id: 'perplexity', ringId: 'r4', angleDeg: 286, provider: 'perplexity', label: 'Perplexity', color: '#2DD4BF', baseSatellites: 12, cloudRadius: 40, glyph: 'prism' },
-  { id: 'moonshot', ringId: 'r5', angleDeg: 158, provider: 'moonshotai', label: 'Moonshot', color: '#E4E4E7', baseSatellites: 10, cloudRadius: 36, glyph: 'crescent' },
-  { id: 'bytedance', ringId: 'r5', angleDeg: 96, provider: 'bytedance', label: 'ByteDance', color: '#38BDF8', baseSatellites: 12, cloudRadius: 40, glyph: 'grid' },
-  { id: 'xiaomi', ringId: 'r5', angleDeg: 22, provider: 'xiaomi', label: 'Xiaomi', color: '#F97316', baseSatellites: 10, cloudRadius: 34, glyph: 'bolt' },
-  { id: 'recraft', ringId: 'r5', angleDeg: 214, provider: 'recraft', label: 'Recraft', color: '#A3E635', baseSatellites: 10, cloudRadius: 38, glyph: 'diamond' },
+  { id: 'deepseek', ringId: 'r1', angleDeg: 342, provider: 'deepseek', label: 'DeepSeek', color: '#3B82F6', highlightRing: '#22D3EE', baseSatellites: 18, cloudRadius: 80, glyph: 'wave' },
+  { id: 'anthropic', ringId: 'r1', angleDeg: 54, provider: 'anthropic', label: 'Anthropic', color: '#F4F4F5', baseSatellites: 16, cloudRadius: 74, glyph: 'lambda' },
+  { id: 'google', ringId: 'r1', angleDeg: 138, provider: 'google', label: 'Google', color: '#38BDF8', baseSatellites: 16, cloudRadius: 68, glyph: 'spark' },
+  { id: 'openai', ringId: 'r2', angleDeg: 156, provider: 'openai', label: 'OpenAI', color: '#FFFFFF', highlightRing: '#22D3EE', baseSatellites: 22, cloudRadius: 92, glyph: 'burst' },
+  { id: 'mistral', ringId: 'r2', angleDeg: 98, provider: 'mistralai', label: 'Mistral', color: '#F97316', highlightRing: '#22D3EE', baseSatellites: 14, cloudRadius: 62, glyph: 'bars' },
+  { id: 'nvidia', ringId: 'r2', angleDeg: 256, provider: 'nvidia', label: 'NVIDIA', color: '#84CC16', baseSatellites: 16, cloudRadius: 74, glyph: 'orbit' },
+  { id: 'meta', ringId: 'r2', angleDeg: 214, provider: 'meta-llama', label: 'Meta', color: '#60A5FA', baseSatellites: 18, cloudRadius: 76, glyph: 'infinity' },
+  { id: 'z-ai', ringId: 'r3', angleDeg: 34, provider: 'z-ai', label: 'Z.AI', color: '#E4E4E7', baseSatellites: 14, cloudRadius: 60, glyph: 'letterZ' },
+  { id: 'xai', ringId: 'r3', angleDeg: 232, provider: 'x-ai', label: 'xAI', color: '#F4F4F5', baseSatellites: 12, cloudRadius: 56, glyph: 'slash' },
+  { id: 'qwen', ringId: 'r3', angleDeg: 312, provider: 'qwen', label: 'Qwen', color: '#A78BFA', baseSatellites: 16, cloudRadius: 64, glyph: 'hex' },
+  { id: 'reka', ringId: 'r3', angleDeg: 118, provider: 'rekaai', label: 'Reka', color: '#E5E7EB', baseSatellites: 10, cloudRadius: 48, glyph: 'diamond' },
+  { id: 'elevenlabs', ringId: 'r4', angleDeg: 136, provider: 'elevenlabs', label: 'ElevenLabs', color: '#F4F4F5', baseSatellites: 12, cloudRadius: 50, glyph: 'bars' },
+  { id: 'minimax', ringId: 'r4', angleDeg: 182, provider: 'minimax', label: 'MiniMax', color: '#22D3EE', baseSatellites: 12, cloudRadius: 50, glyph: 'pulse' },
+  { id: 'amazon', ringId: 'r4', angleDeg: 44, provider: 'amazon', label: 'Amazon', color: '#F59E0B', baseSatellites: 12, cloudRadius: 52, glyph: 'wave' },
+  { id: 'cohere', ringId: 'r4', angleDeg: 326, provider: 'cohere', label: 'Cohere', color: '#34D399', baseSatellites: 12, cloudRadius: 52, glyph: 'rings' },
+  { id: 'perplexity', ringId: 'r4', angleDeg: 292, provider: 'perplexity', label: 'Perplexity', color: '#2DD4BF', baseSatellites: 12, cloudRadius: 50, glyph: 'prism' },
+  { id: 'moonshot', ringId: 'r5', angleDeg: 158, provider: 'moonshotai', label: 'Moonshot', color: '#E4E4E7', baseSatellites: 10, cloudRadius: 46, glyph: 'crescent' },
+  { id: 'bytedance', ringId: 'r5', angleDeg: 96, provider: 'bytedance', label: 'ByteDance', color: '#38BDF8', baseSatellites: 12, cloudRadius: 50, glyph: 'grid' },
+  { id: 'xiaomi', ringId: 'r5', angleDeg: 22, provider: 'xiaomi', label: 'Xiaomi', color: '#F97316', baseSatellites: 10, cloudRadius: 44, glyph: 'bolt' },
+  { id: 'recraft', ringId: 'r5', angleDeg: 214, provider: 'recraft', label: 'Recraft', color: '#A3E635', baseSatellites: 10, cloudRadius: 48, glyph: 'diamond' },
 ];
 
 const MODALITY_ICONS: Record<string, typeof Type> = {
@@ -123,8 +123,8 @@ function makeMolecule(
     const angle = (i / count) * Math.PI * 2 + (seeded(seedBase + i * 5) - 0.5) * 0.36;
     const isOuter = i % 3 === 0;
     const dist = isOuter
-      ? node.cloudRadius * (0.58 + seeded(seedBase + i * 11) * 0.42)
-      : node.cloudRadius * (0.28 + seeded(seedBase + i * 7) * 0.34);
+      ? node.cloudRadius * (0.62 + seeded(seedBase + i * 11) * 0.42)
+      : node.cloudRadius * (0.32 + seeded(seedBase + i * 7) * 0.34);
     dots.push({
       index: i,
       dx: Math.cos(angle) * dist,
@@ -298,8 +298,8 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     }
 
     if (coreRef.current) {
-      const coreRot = Math.max(-14, Math.min(14, dragVel * 0.032));
-      const coreTiltY = tilt * 34;
+      const coreRot = Math.max(-8, Math.min(8, dragVel * 0.02));
+      const coreTiltY = tilt * 24;
       coreRef.current.setAttribute(
         'transform',
         `translate(${(CX - 62).toFixed(2)}, ${(CY - 62 + coreTiltY).toFixed(2)}) rotate(${coreRot.toFixed(2)}, 62, 62)`,
@@ -309,8 +309,8 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     for (const node of LAB_NODES) {
       const ring = ringMap.get(node.ringId) ?? HERO_RINGS[0];
       const ringIdx = HERO_RINGS.findIndex((r) => r.id === ring.id);
-      // Inner rings respond slightly faster than outer rings for lush 3D parallax
-      const dragWeight = 1 - Math.max(0, ringIdx) * 0.07;
+      // Inner rings respond slightly faster than outer rings for calm, cohesive parallax
+      const dragWeight = 1 - Math.max(0, ringIdx) * 0.045;
       const rad =
         ((node.angleDeg +
           phase * (360 / ring.durationSec) * ring.direction +
@@ -357,14 +357,14 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
       if (!isDraggingRef.current) {
         if (Math.abs(dragVelDegRef.current) > 0.15) {
           dragAngleRef.current += dragVelDegRef.current * dt;
-          dragVelDegRef.current *= Math.exp(-dt * 2.4);
+          dragVelDegRef.current *= Math.exp(-dt * 3.2);
         } else {
           dragVelDegRef.current = 0;
         }
         // Gentle spring-back toward neutral ring tilt
-        tiltTargetRef.current *= Math.exp(-dt * 1.4);
+        tiltTargetRef.current *= Math.exp(-dt * 1.8);
       }
-      tiltRef.current += (tiltTargetRef.current - tiltRef.current) * Math.min(1, dt * 6);
+      tiltRef.current += (tiltTargetRef.current - tiltRef.current) * Math.min(1, dt * 4.5);
 
       applyPositions(phaseRef.current, dragAngleRef.current, tiltRef.current, dragVelDegRef.current);
       rafId = requestAnimationFrame(step);
@@ -411,7 +411,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     if (!isDraggingRef.current) {
       if (rect && rect.height > 0) {
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltTargetRef.current = Math.max(-0.08, Math.min(0.08, ny * 0.14));
+        tiltTargetRef.current = Math.max(-0.05, Math.min(0.05, ny * 0.09));
       }
       return;
     }
@@ -446,16 +446,16 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     if (dTheta < -180) dTheta += 360;
     lastAngleRef.current = curAngle;
 
-    // Clamp spikes when dragging directly across the center pole
-    const clampedDelta = Math.max(-22, Math.min(22, dTheta));
+    // Damped drag sensitivity & clamped spikes so dragging feels weighty and smooth
+    const clampedDelta = Math.max(-10, Math.min(10, dTheta * 0.72));
     dragAngleRef.current += clampedDelta;
 
-    const instVel = Math.max(-420, Math.min(420, clampedDelta / dt));
-    dragVelDegRef.current = dragVelDegRef.current * 0.35 + instVel * 0.65;
+    const instVel = Math.max(-150, Math.min(150, clampedDelta / dt));
+    dragVelDegRef.current = dragVelDegRef.current * 0.55 + instVel * 0.45;
 
     if (rect && rect.height > 0) {
       const dyNorm = (e.clientY - dragStartRef.current.y) / rect.height;
-      tiltTargetRef.current = Math.max(-0.22, Math.min(0.22, dyNorm * 0.35));
+      tiltTargetRef.current = Math.max(-0.14, Math.min(0.14, dyNorm * 0.22));
     }
     if (shouldReduceMotion) {
       applyPositions(phaseRef.current, dragAngleRef.current, tiltTargetRef.current, dragVelDegRef.current);
@@ -549,8 +549,8 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
         className="pointer-events-none absolute inset-0"
         style={{
           background: darkMode
-            ? 'radial-gradient(ellipse 46% 58% at 67.5% 50%, rgba(34, 211, 238, 0.14), rgba(99, 102, 241, 0.08) 45%, transparent 74%)'
-            : 'radial-gradient(ellipse 46% 58% at 67.5% 50%, rgba(2, 132, 199, 0.12), rgba(79, 70, 229, 0.06) 45%, transparent 74%)',
+            ? 'radial-gradient(ellipse 52% 62% at 67.5% 50%, rgba(34, 211, 238, 0.14), rgba(99, 102, 241, 0.08) 45%, transparent 76%)'
+            : 'radial-gradient(ellipse 52% 62% at 67.5% 50%, rgba(2, 132, 199, 0.12), rgba(79, 70, 229, 0.06) 45%, transparent 76%)',
         }}
       />
 
