@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import type { CatalogModel } from '../types/catalog';
 import { formatPricePerMillion } from '../lib/format';
+import { ProviderIcon } from './ProviderIcon';
 
 interface RoutingTarget {
   id: string;
   modelId: string;
+  provider: string;
   shortName: string;
-  glyph: 'lambda' | 'slash' | 'spark' | 'wave';
-  accent: string;
   weightPct: number;
   pricePerMillion: number;
   y: number;
@@ -22,10 +22,10 @@ interface RoutingFlowCardProps {
 }
 
 const SLOTS = [
-  { provider: 'anthropic', prefer: /claude-opus-5\.5$|claude-opus/i, weightPct: 5, glyph: 'lambda' as const, accent: 'currentColor', y: 36, travelSec: 1.55, dotCount: 1 },
-  { provider: 'x-ai', prefer: /grok-4\.7$|grok-/i, weightPct: 10, glyph: 'slash' as const, accent: 'currentColor', y: 90, travelSec: 1.3, dotCount: 1 },
-  { provider: 'google', prefer: /gemini-3\.8-flash$|gemini-.*flash$/i, weightPct: 25, glyph: 'spark' as const, accent: '#60A5FA', y: 144, travelSec: 1.05, dotCount: 2 },
-  { provider: 'deepseek', prefer: /deepseek-v4\.1-flash$|deepseek-.*flash/i, weightPct: 60, glyph: 'wave' as const, accent: '#38BDF8', y: 198, travelSec: 0.82, dotCount: 3 },
+  { provider: 'anthropic', prefer: /claude-opus-5\.5$|claude-opus/i, weightPct: 5, y: 36, travelSec: 1.55, dotCount: 1 },
+  { provider: 'x-ai', prefer: /grok-4\.7$|grok-/i, weightPct: 10, y: 90, travelSec: 1.3, dotCount: 1 },
+  { provider: 'google', prefer: /gemini-3\.8-flash$|gemini-.*flash$/i, weightPct: 25, y: 144, travelSec: 1.05, dotCount: 2 },
+  { provider: 'deepseek', prefer: /deepseek-v4\.1-flash$|deepseek-.*flash/i, weightPct: 60, y: 198, travelSec: 0.82, dotCount: 3 },
 ];
 
 const EXCLUDED_MODEL_RE = /(tts|stt|whisper|audio|decision|embed|rerank|image|banana|video|omni|realtime)/i;
@@ -60,20 +60,6 @@ function pickCanonicalModel(models: CatalogModel[], provider: string, prefer: Re
   return [...pool].sort((a, b) => b.created - a.created)[0];
 }
 
-function SmallGlyph({ glyph, color }: { glyph: RoutingTarget['glyph']; color: string }) {
-  const p = { width: 13, height: 13, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  switch (glyph) {
-    case 'lambda':
-      return <svg {...p}><path d="M5 19L11 5l6 14M8.5 14h5" /></svg>;
-    case 'slash':
-      return <svg {...p}><path d="M5 19L19 5M14 5l5 5M5 14l5 5" /></svg>;
-    case 'spark':
-      return <svg {...p}><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill={color} fillOpacity="0.3" /></svg>;
-    case 'wave':
-      return <svg {...p}><path d="M3 13c2.5-5 5-5 7.5 0s5 5 7.5 0 3-3 3-3" /></svg>;
-  }
-}
-
 export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -85,9 +71,8 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
       out.push({
         id: m.sanitizedId,
         modelId: m.id,
+        provider: slot.provider,
         shortName: stripProviderPrefix(m.name),
-        glyph: slot.glyph,
-        accent: slot.accent,
         weightPct: slot.weightPct,
         pricePerMillion: m.pricing.promptPerMillion,
         y: slot.y,
@@ -206,9 +191,9 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
               <div key={t.id} className="flex items-center justify-between gap-1.5 sm:gap-2.5">
                 <Link
                   to={`/models/${t.modelId}`}
-                  className="group flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 transition-colors hover:border-[var(--brand-border)] hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:bg-white/[0.06] sm:gap-2 sm:px-3"
+                  className="group flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2 py-1.5 transition-colors hover:border-[#6318FF]/50 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-[#C8FF00]/60 dark:hover:bg-white/[0.06] sm:gap-2 sm:px-3"
                 >
-                  <SmallGlyph glyph={t.glyph} color={t.accent} />
+                  <ProviderIcon provider={t.provider} size="xs" className="h-[18px] w-[18px] rounded-full" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[11px] font-medium text-zinc-900 group-hover:underline dark:text-zinc-100 sm:text-xs">
                       {t.shortName}

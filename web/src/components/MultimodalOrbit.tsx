@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AudioLines, FileText, Image as ImageIcon, Type, Video } from 'lucide-react';
 import type { CatalogModel } from '../types/catalog';
 import { formatContextLength, formatPricePerMillion } from '../lib/format';
-import { ProviderIcon } from './ProviderIcon';
+import { ProviderIcon, getProviderLogoUrl } from './ProviderIcon';
 
 interface RingDef {
   id: string;
@@ -224,7 +224,12 @@ interface HeroOrbitStageProps {
  * `/models/:author/:slug`.
  */
 export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChange }: HeroOrbitStageProps) {
-  const brandHex = darkMode ? '#22D3EE' : '#0284C7';
+  // Match OpenRouter's signature hover halo/stalk highlight (acid lime in dark, vivid violet in light)
+  // while keeping every provider's official icon in its true original full color.
+  const orbitHighlightHex = darkMode ? '#C8FF00' : '#6318FF';
+  const orbitHighlightSoft = darkMode ? 'rgba(200, 255, 0, 0.16)' : 'rgba(99, 24, 255, 0.14)';
+  const orbitHighlightRing = darkMode ? 'rgba(200, 255, 0, 0.5)' : 'rgba(99, 24, 255, 0.48)';
+  const brandHex = orbitHighlightHex;
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -392,6 +397,9 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
         fill="none"
       >
         <defs>
+          <clipPath id="orbitNodeLogoClip">
+            <circle cx="0" cy="0" r="10.5" />
+          </clipPath>
           <linearGradient id="orMetalFill" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor={darkMode ? '#9CA3AF' : '#E4E4E7'} stopOpacity="0.95" />
             <stop offset="28%" stopColor={darkMode ? '#262A2E' : '#B4BAC4'} stopOpacity="0.96" />
@@ -489,7 +497,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                   else groupRefs.current.delete(node.id);
                 }}
               >
-                {/* Connecting stalks — illuminate bright brand accent when cluster is active! */}
+                {/* Connecting stalks — illuminate in OpenRouter lime (dark) / violet (light) when hovered */}
                 <g pointerEvents="none">
                   {dots.map((d) => (
                     <line
@@ -498,20 +506,20 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                       y1="0"
                       x2={d.dx}
                       y2={d.dy}
-                      stroke={isClusterActive ? brandHex : 'currentColor'}
+                      stroke={isClusterActive ? orbitHighlightHex : 'currentColor'}
                       className={isClusterActive ? undefined : 'text-zinc-400 dark:text-zinc-300'}
-                      strokeOpacity={isClusterActive ? 0.85 : d.o * 0.16}
-                      strokeWidth={isClusterActive ? 1.15 : 0.65}
+                      strokeOpacity={isClusterActive ? 0.88 : d.o * 0.18}
+                      strokeWidth={isClusterActive ? 1.25 : 0.65}
                     />
                   ))}
                 </g>
 
-                {/* Interactive molecule / satellite dots (each maps to a real OpenRouter model!) */}
+                {/* Interactive molecule / satellite dots (each maps to a real live model!) */}
                 {dots.map((d) => {
                   const isDotSelected =
                     isClusterActive && activeTarget?.satelliteIdx === d.index;
                   const fillColor = isClusterActive
-                    ? brandHex
+                    ? orbitHighlightHex
                     : d.bright
                       ? darkMode ? '#F4F4F5' : '#3F3F46'
                       : darkMode ? '#71717A' : '#A1A1AA';
@@ -522,9 +530,9 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                           cx={d.dx}
                           cy={d.dy}
                           r={d.r + 5.5}
-                          stroke={brandHex}
+                          stroke={orbitHighlightHex}
                           strokeWidth="1.4"
-                          fill={darkMode ? 'rgba(34, 211, 238, 0.16)' : 'rgba(2, 132, 199, 0.14)'}
+                          fill={orbitHighlightSoft}
                           pointerEvents="none"
                         />
                       )}
@@ -533,8 +541,8 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                           cx={d.dx}
                           cy={d.dy}
                           r={9.5}
-                          stroke={brandHex}
-                          strokeOpacity="0.45"
+                          stroke={orbitHighlightHex}
+                          strokeOpacity="0.48"
                           strokeWidth="0.9"
                           fill="none"
                           pointerEvents="none"
@@ -589,63 +597,44 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                     handleClickTarget(e, node, null, centerModel, e.currentTarget)
                   }
                 >
-                  {/* Soft halo ring behind opaque center chip when active */}
+                  {/* Soft halo ring matching OpenRouter's lime/violet glow when hovered */}
                   {isClusterActive && (
                     <circle
                       cx="0"
                       cy="0"
-                      r={20}
-                      fill={darkMode ? 'rgba(34, 211, 238, 0.14)' : 'rgba(2, 132, 199, 0.12)'}
-                      stroke={darkMode ? 'rgba(34, 211, 238, 0.45)' : 'rgba(2, 132, 199, 0.45)'}
-                      strokeWidth="1"
+                      r={21}
+                      fill={orbitHighlightSoft}
+                      stroke={orbitHighlightRing}
+                      strokeWidth="1.2"
                       pointerEvents="none"
                     />
                   )}
-                  {/* Opaque center circle blocks converging stalk lines from obscuring the icon */}
+                  {/* Crisp white circular chip so every official full-color logo pops cleanly */}
                   <circle
                     cx="0"
                     cy="0"
                     r={isClusterActive ? 15.5 : 14}
-                    className={
-                      isClusterActive
-                        ? 'fill-white stroke-[var(--brand)] dark:fill-[#0B0D10]'
-                        : node.glyph === 'letterZ'
-                          ? 'fill-zinc-900 stroke-zinc-700 dark:fill-zinc-100 dark:stroke-white/80'
-                          : 'fill-white stroke-zinc-300 dark:fill-[#0B0D10] dark:stroke-white/15'
-                    }
-                    strokeWidth={isClusterActive ? 1.8 : 1}
+                    fill="#FFFFFF"
+                    stroke={isClusterActive ? orbitHighlightHex : darkMode ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.16)'}
+                    strokeWidth={isClusterActive ? 2 : 1}
                   />
                   {(() => {
-                    const isMono =
-                      node.color === '#FFFFFF' ||
-                      node.color === '#F4F4F5' ||
-                      node.color === '#E4E4E7' ||
-                      node.color === '#E5E7EB';
-                    const isZ = node.glyph === 'letterZ';
-                    if (isClusterActive) {
+                    const logoUrl = getProviderLogoUrl(node.provider, 128);
+                    if (logoUrl) {
                       return (
-                        <SvgLabGlyph
-                          glyph={node.glyph}
-                          color={brandHex}
+                        <image
+                          href={logoUrl}
+                          x="-10.5"
+                          y="-10.5"
+                          width="21"
+                          height="21"
+                          clipPath="url(#orbitNodeLogoClip)"
+                          preserveAspectRatio="xMidYMid meet"
+                          style={{ pointerEvents: 'none' }}
                         />
                       );
                     }
-                    if (isZ) {
-                      return (
-                        <SvgLabGlyph
-                          glyph={node.glyph}
-                          color="currentColor"
-                          className="text-white dark:text-zinc-900"
-                        />
-                      );
-                    }
-                    return (
-                      <SvgLabGlyph
-                        glyph={node.glyph}
-                        color={isMono ? 'currentColor' : node.color}
-                        className={isMono ? 'text-zinc-900 dark:text-zinc-100' : undefined}
-                      />
-                    );
+                    return <SvgLabGlyph glyph={node.glyph} color={node.color} />;
                   })()}
                 </g>
               </g>
@@ -698,7 +687,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                   e.stopPropagation();
                   if (activeTarget.model) navigate(`/models/${activeTarget.model.id}`);
                 }}
-                className="pointer-events-auto w-56 cursor-pointer rounded-lg border border-zinc-200 bg-white/95 p-3 shadow-2xl backdrop-blur-md transition-colors hover:border-[var(--brand-border)] dark:border-white/15 dark:bg-[#141518]/95"
+                className="pointer-events-auto w-56 cursor-pointer rounded-lg border border-zinc-200 bg-white/95 p-3 shadow-2xl backdrop-blur-md transition-colors hover:border-[#6318FF]/50 dark:border-white/15 dark:bg-[#141518]/95 dark:hover:border-[#C8FF00]/60"
               >
                 {(() => {
                   const m = activeTarget.model;

@@ -1,173 +1,142 @@
-interface ProviderStyle {
-  color: string;
-  bg: string;
-  colorClass?: string;
-  bgClass?: string;
-  glyph:
-    | 'lambda'
-    | 'wave'
-    | 'spark'
-    | 'burst'
-    | 'prism'
-    | 'infinity'
-    | 'diamond'
-    | 'bars'
-    | 'orbit'
-    | 'bolt'
-    | 'hex'
-    | 'crescent'
-    | 'grid'
-    | 'slash'
-    | 'rings'
-    | 'cross'
-    | 'pulse'
-    | 'letterZ';
+import { useState } from 'react';
+
+const PROVIDER_DOMAINS: Record<string, string> = {
+  openai: 'https://openai.com',
+  anthropic: 'https://www.anthropic.com',
+  deepseek: 'https://www.deepseek.com',
+  google: 'https://gemini.google.com',
+  'google-vertex': 'https://cloud.google.com',
+  meta: 'https://ai.meta.com',
+  'meta-llama': 'https://ai.meta.com',
+  mistralai: 'https://mistral.ai',
+  mistral: 'https://mistral.ai',
+  'x-ai': 'https://x.ai',
+  xai: 'https://x.ai',
+  'z-ai': 'https://z.ai',
+  zai: 'https://z.ai',
+  qwen: 'https://qwen.ai',
+  alibaba: 'https://www.alibabacloud.com',
+  cohere: 'https://cohere.com',
+  nvidia: 'https://www.nvidia.com',
+  perplexity: 'https://www.perplexity.ai',
+  elevenlabs: 'https://elevenlabs.io',
+  minimax: 'https://www.minimax.io',
+  bytedance: 'https://seed.bytedance.com',
+  'bytedance-seed': 'https://seed.bytedance.com',
+  amazon: 'https://aws.amazon.com',
+  bedrock: 'https://aws.amazon.com/bedrock',
+  'amazon-bedrock': 'https://aws.amazon.com/bedrock',
+  moonshotai: 'https://www.moonshot.ai',
+  moonshot: 'https://www.moonshot.ai',
+  rekaai: 'https://www.reka.ai',
+  reka: 'https://www.reka.ai',
+  recraft: 'https://www.recraft.ai',
+  'black-forest-labs': 'https://bfl.ai',
+  xiaomi: 'https://www.mi.com',
+  liquid: 'https://www.liquid.ai',
+  nousresearch: 'https://nousresearch.com',
+  microsoft: 'https://azure.microsoft.com',
+  azure: 'https://azure.microsoft.com',
+  'ibm-granite': 'https://www.ibm.com',
+  ibm: 'https://www.ibm.com',
+  'prime-intellect': 'https://www.primeintellect.ai',
+  primeintellect: 'https://www.primeintellect.ai',
+  tencent: 'https://hunyuan.tencent.com',
+  baidu: 'https://www.baidu.com',
+  stepfun: 'https://www.stepfun.com',
+  groq: 'https://groq.com',
+  together: 'https://www.together.ai',
+  fireworks: 'https://fireworks.ai',
+  cerebras: 'https://www.cerebras.ai',
+  cloudflare: 'https://www.cloudflare.com',
+  deepinfra: 'https://deepinfra.com',
+  ai21: 'https://www.ai21.com',
+  allenai: 'https://allenai.org',
+  arcee: 'https://www.arcee.ai',
+  writer: 'https://writer.com',
+  inflection: 'https://inflection.ai',
+  openrouter: 'https://openrouter.ai',
+};
+
+export function getProviderLogoUrl(provider: string, size = 128): string | null {
+  const clean = provider.replace(/^~/, '').toLowerCase().split('/')[0].trim();
+  let domain = PROVIDER_DOMAINS[clean];
+  if (!domain) {
+    for (const [key, url] of Object.entries(PROVIDER_DOMAINS)) {
+      if (clean.includes(key)) {
+        domain = url;
+        break;
+      }
+    }
+  }
+  if (!domain) return null;
+  return `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(domain)}&size=${size}`;
 }
 
-const MONO_STYLE = {
-  color: 'currentColor',
-  bg: '',
-  colorClass: 'text-zinc-900 dark:text-zinc-100',
-  bgClass: 'bg-zinc-100 dark:bg-white/10',
-};
+const FALLBACK_COLORS = ['#3B82F6', '#10B981', '#8B5CF6', '#0EA5E9', '#F97316', '#EC4899', '#22D3EE'];
 
-const INVERTED_STYLE = {
-  color: 'currentColor',
-  bg: '',
-  colorClass: 'text-white dark:text-zinc-900',
-  bgClass: 'bg-zinc-900 dark:bg-zinc-100',
-};
-
-const PROVIDER_MAP: Record<string, ProviderStyle> = {
-  anthropic: { ...MONO_STYLE, glyph: 'lambda' },
-  openai: { ...MONO_STYLE, glyph: 'burst' },
-  deepseek: { color: '#3B82F6', bg: 'rgba(59,130,246,0.14)', glyph: 'wave' },
-  google: { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'spark' },
-  meta: { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'infinity' },
-  'meta-llama': { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'infinity' },
-  mistralai: { color: '#FB923C', bg: 'rgba(251,146,60,0.14)', glyph: 'bars' },
-  'x-ai': { ...MONO_STYLE, glyph: 'slash' },
-  'z-ai': { ...INVERTED_STYLE, glyph: 'letterZ' },
-  qwen: { color: '#A78BFA', bg: 'rgba(167,139,250,0.14)', glyph: 'hex' },
-  alibaba: { color: '#FB923C', bg: 'rgba(251,146,60,0.14)', glyph: 'hex' },
-  cohere: { color: '#34D399', bg: 'rgba(52,211,153,0.14)', glyph: 'rings' },
-  nvidia: { color: '#84CC16', bg: 'rgba(132,204,22,0.14)', glyph: 'orbit' },
-  perplexity: { color: '#2DD4BF', bg: 'rgba(45,212,191,0.14)', glyph: 'prism' },
-  elevenlabs: { ...MONO_STYLE, glyph: 'bars' },
-  minimax: { color: '#84CC16', bg: 'rgba(34,211,238,0.16)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'pulse' },
-  bytedance: { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
-  'bytedance-seed': { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
-  amazon: { color: '#F59E0B', bg: 'rgba(245,158,11,0.14)', glyph: 'wave' },
-  moonshotai: { ...MONO_STYLE, glyph: 'crescent' },
-  rekaai: { ...MONO_STYLE, glyph: 'diamond' },
-  recraft: { color: '#A3E635', bg: 'rgba(163,230,53,0.14)', colorClass: 'text-sky-700 dark:text-cyan-400', glyph: 'diamond' },
-  'black-forest-labs': { color: '#F472B6', bg: 'rgba(244,114,182,0.14)', glyph: 'prism' },
-  xiaomi: { color: '#F97316', bg: 'rgba(249,115,22,0.14)', glyph: 'bolt' },
-  liquid: { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', glyph: 'rings' },
-  nousresearch: { color: '#C084FC', bg: 'rgba(192,132,252,0.14)', glyph: 'spark' },
-  microsoft: { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
-  'ibm-granite': { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'bars' },
-  'prime-intellect': { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'orbit' },
-  tencent: { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'wave' },
-  baidu: { color: '#3B82F6', bg: 'rgba(59,130,246,0.14)', glyph: 'rings' },
-  stepfun: { color: '#34D399', bg: 'rgba(52,211,153,0.14)', glyph: 'bolt' },
-  openrouter: { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'orbit' },
-};
-
-const FALLBACK_COLORS = ['#60A5FA', '#34D399', '#A78BFA', '#38BDF8', '#FB923C', '#F472B6', '#22D3EE'];
-const FALLBACK_GLYPHS: ProviderStyle['glyph'][] = ['diamond', 'hex', 'rings', 'prism', 'pulse', 'cross', 'spark'];
-
-function resolveProviderStyle(provider: string): ProviderStyle {
+function resolveFallbackColor(provider: string): string {
   const clean = provider.replace(/^~/, '').toLowerCase();
-  if (PROVIDER_MAP[clean]) return PROVIDER_MAP[clean];
-
-  for (const [key, style] of Object.entries(PROVIDER_MAP)) {
-    if (clean.includes(key)) return style;
-  }
-
   let hash = 0;
   for (let i = 0; i < clean.length; i += 1) {
     hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
   }
-  const color = FALLBACK_COLORS[hash % FALLBACK_COLORS.length];
-  const glyph = FALLBACK_GLYPHS[hash % FALLBACK_GLYPHS.length];
-  return { color, bg: `${color}20`, glyph };
-}
-
-function renderGlyph(glyph: ProviderStyle['glyph'], color: string, size: number) {
-  const p = {
-    width: size,
-    height: size,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: color,
-    strokeWidth: 2,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-  };
-  switch (glyph) {
-    case 'lambda':
-      return <svg {...p}><path d="M5 19L11 5l6 14M8.5 14h5" /></svg>;
-    case 'wave':
-      return <svg {...p}><path d="M3 13c2.5-5 5-5 7.5 0s5 5 7.5 0 3-3 3-3" /></svg>;
-    case 'spark':
-      return <svg {...p}><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill={color} fillOpacity="0.35" /></svg>;
-    case 'burst':
-      return <svg {...p}><circle cx="12" cy="12" r="2.8" /><path d="M12 3v4.5M12 16.5V21M4.2 7.5l3.9 2.2M15.9 14.3l3.9 2.2M19.8 7.5l-3.9 2.2M8.1 14.3l-3.9 2.2" /></svg>;
-    case 'prism':
-      return <svg {...p}><path d="M12 3L4 19h16L12 3z" /><path d="M12 3v16" strokeOpacity="0.5" /></svg>;
-    case 'infinity':
-      return <svg {...p}><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" /></svg>;
-    case 'diamond':
-      return <svg {...p}><path d="M12 3l9 9-9 9-9-9z" fill={color} fillOpacity="0.22" /></svg>;
-    case 'bars':
-      return <svg {...p}><path d="M6 16V8M10 19V5M14 17V7M18 14v-4" /></svg>;
-    case 'orbit':
-      return <svg {...p}><circle cx="12" cy="12" r="3" fill={color} /><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)" /></svg>;
-    case 'bolt':
-      return <svg {...p}><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill={color} fillOpacity="0.25" /></svg>;
-    case 'hex':
-      return <svg {...p}><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /></svg>;
-    case 'crescent':
-      return <svg {...p}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill={color} fillOpacity="0.25" /></svg>;
-    case 'grid':
-      return <svg {...p}><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></svg>;
-    case 'slash':
-      return <svg {...p}><path d="M5 19L19 5M14 5l5 5M5 14l5 5" /></svg>;
-    case 'rings':
-      return <svg {...p}><circle cx="9.5" cy="12" r="5" /><circle cx="14.5" cy="12" r="5" strokeOpacity="0.65" /></svg>;
-    case 'cross':
-      return <svg {...p}><path d="M12 4v16M4 12h16M7 7l10 10M17 7L7 17" strokeOpacity="0.7" /></svg>;
-    case 'pulse':
-      return <svg {...p}><path d="M3 12h4l2.5-6 4 12 2.5-6H21" /></svg>;
-    case 'letterZ':
-      return <svg {...p} strokeWidth={2.6}><path d="M6 7h12L6 17h12" /></svg>;
-  }
+  return FALLBACK_COLORS[hash % FALLBACK_COLORS.length];
 }
 
 interface ProviderIconProps {
   provider: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
 }
 
 /**
- * Clean-room geometric SVG provider icon with distinct color identity per lab.
+ * Renders the authentic full-color official logo for each AI lab/provider
+ * inside a crisp neutral white badge so both vibrant and monochrome marks
+ * stay sharp and original on dark and light themes without ever being tinted.
  */
 export function ProviderIcon({ provider, size = 'md', className = '' }: ProviderIconProps) {
-  const style = resolveProviderStyle(provider);
+  const [failed, setFailed] = useState(false);
+  const logoUrl = getProviderLogoUrl(provider, size === 'lg' ? 256 : 128);
+
   const boxClass =
-    size === 'sm' ? 'h-6 w-6 rounded-md' : size === 'lg' ? 'h-10 w-10 rounded-lg' : 'h-8 w-8 rounded-md';
-  const iconSize = size === 'sm' ? 13 : size === 'lg' ? 20 : 16;
-  const strokeColor = style.colorClass ? 'currentColor' : style.color;
+    size === 'xs'
+      ? 'h-4 w-4 rounded-[4px] p-[1px]'
+      : size === 'sm'
+        ? 'h-6 w-6 rounded-md p-[2px]'
+        : size === 'lg'
+          ? 'h-10 w-10 rounded-lg p-1'
+          : 'h-8 w-8 rounded-md p-[3px]';
+
+  if (logoUrl && !failed) {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:border-white/15 dark:bg-white ${boxClass} ${className}`}
+        aria-hidden="true"
+      >
+        <img
+          src={logoUrl}
+          alt={provider}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      </span>
+    );
+  }
+
+  const color = resolveFallbackColor(provider);
+  const letter = provider.replace(/^~/, '').slice(0, 1).toUpperCase() || '?';
+  const textSize = size === 'xs' ? 'text-[9px]' : size === 'sm' ? 'text-[11px]' : size === 'lg' ? 'text-sm' : 'text-xs';
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center border border-zinc-200 dark:border-white/10 ${boxClass} ${style.bgClass ?? ''} ${style.colorClass ?? ''} ${className}`}
-      style={style.bgClass ? undefined : { backgroundColor: style.bg }}
+      className={`inline-flex shrink-0 items-center justify-center border border-slate-200 font-mono font-bold dark:border-white/15 ${boxClass} ${textSize} ${className}`}
+      style={{ backgroundColor: `${color}1F`, color }}
       aria-hidden="true"
     >
-      {renderGlyph(style.glyph, strokeColor, iconSize)}
+      {letter}
     </span>
   );
 }
