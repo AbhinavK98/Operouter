@@ -17,7 +17,7 @@ function buildAgentPrompt(totalModels: number): string {
    - Authorization: Bearer $OPENROUTER_API_KEY
 3. Default to "openrouter/auto" for automatic price/performance routing, or let me pick any model slug from https://openrouter.ai/api/v1/models.
 4. Keep streaming enabled (stream: true) for interactive UX, and inspect per-model provider policies at https://openrouter.ai/api/frontend/v1/public/stats/endpoint.
-5. For VS Code handoff, support vscode://openrouter-hub.openrouter-hub/select?model=<author>/<slug>.`;
+5. For editor handoff (VS Code BYOK, Cursor, Windsurf, Cline, Roo Code, Continue, Zed, OpenCode, or Aider), configure OpenRouter as an OpenAI-compatible provider with base URL https://openrouter.ai/api/v1 and the chosen model slug.`;
 }
 
 export function UseYourAgentButton({ totalModels = 0, className }: UseYourAgentButtonProps) {

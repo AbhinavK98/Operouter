@@ -51,8 +51,8 @@ import {
   formatContextLength,
   formatPricePerMillion,
   formatTokensCompact,
-  getVsCodeDeepLink,
 } from '../lib/format';
+import { useEditorModal } from '../components/AddToEditorModal';
 import { ProviderIcon } from '../components/ProviderIcon';
 import {
   AvailabilityBlockBar,
@@ -303,6 +303,7 @@ export function ModelDetailPage({
   const { author = '', '*': slug = '' } = useParams();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { openEditorModal } = useEditorModal();
 
   const [model, setModel] = useState<CatalogModel | null>(null);
   const [loading, setLoading] = useState(true);
@@ -936,13 +937,14 @@ export function ModelDetailPage({
                   </a>
                 )}
 
-                <a
-                  href={getVsCodeDeepLink(model.id)}
+                <button
+                  type="button"
+                  onClick={() => openEditorModal(model)}
                   className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/10"
                 >
                   <Terminal className="h-3 w-3" />
-                  Open in VS Code
-                </a>
+                  Add to Editor
+                </button>
               </div>
             </div>
 

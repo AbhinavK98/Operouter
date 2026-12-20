@@ -8,8 +8,8 @@ import {
   formatGrowthPct,
   formatPricePerMillion,
   formatTokensCompact,
-  getVsCodeDeepLink,
 } from '../lib/format';
+import { useEditorModal } from './AddToEditorModal';
 
 interface ModelCardProps {
   model: CatalogModel;
@@ -27,6 +27,7 @@ export function ModelCard({
   onToggleCompare,
 }: ModelCardProps) {
   const [copied, setCopied] = useState(false);
+  const { openEditorModal } = useEditorModal();
 
   const handleCopyId = () => {
     void navigator.clipboard.writeText(model.id);
@@ -118,13 +119,14 @@ export function ModelCard({
           >
             <GitCompare className="h-3.5 w-3.5" />
           </button>
-          <a
-            href={getVsCodeDeepLink(model.id)}
+          <button
+            type="button"
+            onClick={() => openEditorModal(model)}
             className="hidden items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-[#18191D] dark:text-zinc-200 dark:hover:border-zinc-600 sm:inline-flex"
           >
             <Terminal className="h-3 w-3" />
-            Open in VS Code
-          </a>
+            Add to Editor
+          </button>
         </div>
       </div>
 

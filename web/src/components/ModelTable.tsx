@@ -7,8 +7,8 @@ import {
   formatGrowthPct,
   formatPricePerMillion,
   formatTokensCompact,
-  getVsCodeDeepLink,
 } from '../lib/format';
+import { useEditorModal } from './AddToEditorModal';
 
 interface ModelTableProps {
   models: CatalogModel[];
@@ -25,6 +25,7 @@ export function ModelTable({
   compareIds,
   onToggleCompare,
 }: ModelTableProps) {
+  const { openEditorModal } = useEditorModal();
   return (
     <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#18181B]">
       <div className="overflow-x-auto">
@@ -152,13 +153,14 @@ export function ModelTable({
                       >
                         <GitCompare className="h-3.5 w-3.5" />
                       </button>
-                      <a
-                        href={getVsCodeDeepLink(model.id)}
+                      <button
+                        type="button"
+                        onClick={() => openEditorModal(model)}
                         className="inline-flex items-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
                       >
                         <Terminal className="h-3 w-3" />
-                        VS Code
-                      </a>
+                        Editor
+                      </button>
                     </div>
                   </td>
                 </tr>

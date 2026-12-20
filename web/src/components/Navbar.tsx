@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, GitCompare, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { DataSourceMode } from '../types/catalog';
+import { useEditorModal } from './AddToEditorModal';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -23,6 +24,7 @@ export function Navbar({
 }: NavbarProps) {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openEditorModal } = useEditorModal();
 
   const isModels = location.pathname.startsWith('/models');
   const isRankings =
@@ -226,12 +228,13 @@ export function Navbar({
               Chat
             </Link>
 
-            <a
-              href="vscode:extension/openrouter-hub.openrouter-hub"
+            <button
+              type="button"
+              onClick={() => openEditorModal()}
               className="hidden text-[13px] font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white lg:inline-block"
             >
-              VS Code
-            </a>
+              Editors
+            </button>
           </nav>
 
           {/* Action Buttons */}
@@ -351,12 +354,16 @@ export function Navbar({
                   >
                     API Docs
                   </a>
-                  <a
-                    href="vscode:extension/openrouter-hub.openrouter-hub"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      openEditorModal();
+                    }}
                     className="inline-flex h-9 items-center justify-center rounded-lg border border-zinc-200 text-xs font-medium text-zinc-700 dark:border-white/10 dark:text-zinc-300"
                   >
-                    VS Code
-                  </a>
+                    Add to Editor
+                  </button>
                 </div>
               </div>
             </div>

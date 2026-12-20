@@ -6,8 +6,8 @@ import {
   estimateCostUsd,
   formatContextLength,
   formatPricePerMillion,
-  getVsCodeDeepLink,
 } from '../lib/format';
+import { useEditorModal } from './AddToEditorModal';
 
 interface CompareDrawerProps {
   open: boolean;
@@ -26,6 +26,7 @@ export function CompareDrawer({
 }: CompareDrawerProps) {
   const [inputTokens, setInputTokens] = useState(10_000);
   const [outputTokens, setOutputTokens] = useState(2_000);
+  const { openEditorModal } = useEditorModal();
 
   const minPromptPrice =
     models.length > 0 ? Math.min(...models.map((m) => m.pricing.promptPerMillion)) : 0;
@@ -199,16 +200,17 @@ export function CompareDrawer({
                           })}
                         </tr>
                         <tr>
-                          <td className="px-3.5 py-2.5 text-zinc-500">VS Code</td>
+                          <td className="px-3.5 py-2.5 text-zinc-500">Editor</td>
                           {models.map((m) => (
                             <td key={m.id} className="px-3.5 py-2.5">
-                              <a
-                                href={getVsCodeDeepLink(m.id)}
+                              <button
+                                type="button"
+                                onClick={() => openEditorModal(m)}
                                 className="inline-flex items-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                               >
                                 <Terminal className="h-3 w-3" />
-                                Open in VS Code
-                              </a>
+                                Add to Editor
+                              </button>
                             </td>
                           ))}
                         </tr>

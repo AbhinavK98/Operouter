@@ -7,6 +7,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { Navbar } from './components/Navbar';
 import { CommandPalette } from './components/CommandPalette';
 import { CompareDrawer } from './components/CompareDrawer';
+import { EditorModalProvider } from './components/AddToEditorModal';
 import { HomePage } from './pages/HomePage';
 import { CatalogPage } from './pages/CatalogPage';
 import { ModelDetailPage } from './pages/ModelDetailPage';
@@ -135,7 +136,8 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen overflow-x-clip bg-white text-zinc-900 dark:bg-[#07090E] dark:text-zinc-100">
+      <EditorModalProvider models={models}>
+        <div className="min-h-screen overflow-x-clip bg-white text-zinc-900 dark:bg-[#07090E] dark:text-zinc-100">
         <Navbar
           darkMode={darkMode}
           onToggleDarkMode={() => setThemeMode(darkMode ? 'light' : 'dark')}
@@ -222,7 +224,8 @@ export function App() {
           onRemoveModel={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
           onClearAll={() => setCompareIds([])}
         />
-      </div>
+        </div>
+      </EditorModalProvider>
     </BrowserRouter>
   );
 }

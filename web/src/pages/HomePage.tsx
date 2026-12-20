@@ -27,8 +27,8 @@ import {
   formatGrowthPct,
   formatPricePerMillion,
   formatTokensCompact,
-  getVsCodeDeepLink,
 } from '../lib/format';
+import { useEditorModal } from '../components/AddToEditorModal';
 import { AnimatedNumber } from '../components/AnimatedNumber';
 import { HeroOrbitStage } from '../components/MultimodalOrbit';
 import { RoutingFlowCard } from '../components/RoutingFlowCard';
@@ -112,6 +112,7 @@ export function HomePage({
 }: HomePageProps) {
   const [activeModality, setActiveModality] = useState<ModalityTab>('text');
   const [orbitPaused, setOrbitPaused] = useState(false);
+  const { openEditorModal } = useEditorModal();
 
   const modalityCounts = useMemo(() => {
     const counts: Record<ModalityTab, number> = {
@@ -254,13 +255,14 @@ export function HomePage({
                 <RefreshCw className={`h-2.5 w-2.5 ${isRefreshing ? 'animate-spin' : ''}`} />
                 Sync
               </button>
-              <a
-                href={getVsCodeDeepLink('openai/gpt-4o-mini')}
+              <button
+                type="button"
+                onClick={() => openEditorModal()}
                 className="inline-flex items-center gap-1 text-[10px] underline decoration-zinc-300 underline-offset-2 hover:text-zinc-900 dark:decoration-white/20 dark:hover:text-zinc-200"
               >
                 <Terminal className="h-2.5 w-2.5" />
-                Open in VS Code
-              </a>
+                Add to editor
+              </button>
               <span className="hidden text-[10px] text-zinc-400 dark:text-zinc-500 sm:inline">
                 · Drag orbit to rotate
               </span>
@@ -784,7 +786,7 @@ export function HomePage({
                 { label: 'Chat', to: '/chat' },
                 { label: 'Models', to: '/models' },
                 { label: 'Pricing', href: 'https://openrouter.ai/pricing' },
-                { label: 'VS Code', href: 'vscode:extension/openrouter-hub.openrouter-hub' },
+                { label: 'VS Code / Editors', onClick: () => openEditorModal() },
                 { label: 'Enterprise', href: 'https://openrouter.ai/enterprise' },
               ]}
             />
@@ -861,6 +863,7 @@ interface FooterLinkItem {
   label: string;
   to?: string;
   href?: string;
+  onClick?: () => void;
   badge?: string;
 }
 
@@ -875,6 +878,14 @@ function FooterColumn({ title, links }: { title: string; links: FooterLinkItem[]
               <Link to={item.to} className="hover:text-zinc-900 dark:hover:text-zinc-100">
                 {item.label}
               </Link>
+            ) : item.onClick ? (
+              <button
+                type="button"
+                onClick={item.onClick}
+                className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100"
+              >
+                <span>{item.label}</span>
+              </button>
             ) : (
               <a
                 href={item.href}
