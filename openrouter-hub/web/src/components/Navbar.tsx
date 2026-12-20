@@ -28,31 +28,36 @@ export function Navbar({
   const isChat = location.pathname.startsWith('/chat');
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-zinc-200 bg-white/90 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#09090B]/90">
+    <header className="sticky top-0 z-40 h-14 border-b border-zinc-200 bg-white/90 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#07090E]/90">
       <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Left: Dual-theme OR logo (electric violet in light, acid lime in dark) */}
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 text-zinc-900 dark:text-white">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--brand)] text-[var(--brand-fg)] transition-colors">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        {/* Left: SwitchAI cyan-indigo geometric switch emblem */}
+        <Link to="/" className="flex shrink-0 items-center gap-2.5 text-slate-900 dark:text-white">
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-white shadow-sm"
+            style={{ background: 'linear-gradient(135deg, var(--brand) 0%, var(--brand-secondary) 100%)' }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
-                d="M4 12H9L14 7H20M4 12H9L14 17H20M17 4L20 7L17 10M17 14L20 17L17 20"
+                d="M7 8h10l-3-3M17 16H7l3 3"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">openrouter</span>
+          <span className="font-display text-[17px] font-bold tracking-tight">
+            Switch<span className="text-[var(--brand)]">AI</span>
+          </span>
           <span
-            className="hidden rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400 sm:inline-block"
+            className="hidden rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 sm:inline-block"
             title={
               dataSource === 'firestore'
                 ? 'Synced via Firestore'
-                : 'Synced via OpenRouter public API'
+                : 'Live SwitchAI catalog feed'
             }
           >
-            hub
+            router
           </span>
         </Link>
 
@@ -61,7 +66,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex h-8 w-36 items-center justify-between rounded-md border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-400 dark:hover:border-white/20 sm:w-52"
+            className="flex h-8 w-36 items-center justify-between rounded-md border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-400 dark:hover:border-white/20 sm:w-52"
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="h-3.5 w-3.5 shrink-0" />
@@ -217,7 +222,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={onOpenCompare}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-200 dark:hover:bg-white/10"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-200 dark:hover:bg-white/10"
               >
                 <GitCompare className="h-3.5 w-3.5" />
                 <span className="tabular-nums">{compareCount}</span>

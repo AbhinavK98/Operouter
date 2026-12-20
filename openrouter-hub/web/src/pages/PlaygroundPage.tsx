@@ -80,7 +80,7 @@ export function PlaygroundPage({ models }: PlaygroundPageProps) {
   const handleSend = async () => {
     if (!input.trim() || streaming) return;
     if (!apiKey.trim()) {
-      setError('Enter your OpenRouter API key on the left (stored strictly in localStorage).');
+      setError('Enter your API key on the left (stored strictly in localStorage).');
       return;
     }
     if (!selectedModelId) {
@@ -106,7 +106,7 @@ export function PlaygroundPage({ models }: PlaygroundPageProps) {
           Authorization: `Bearer ${apiKey.trim()}`,
           'Content-Type': 'application/json',
           'HTTP-Referer': window.location.origin,
-          'X-Title': 'OpenRouter Hub Playground',
+          'X-Title': 'SwitchAI Playground',
         },
         body: JSON.stringify({
           model: selectedModelId,
@@ -121,7 +121,7 @@ export function PlaygroundPage({ models }: PlaygroundPageProps) {
 
       if (!response.ok) {
         const errText = await response.text();
-        throw new Error(`OpenRouter API ${response.status}: ${errText.slice(0, 240)}`);
+        throw new Error(`Upstream API ${response.status}: ${errText.slice(0, 240)}`);
       }
 
       const reader = response.body?.getReader();
@@ -181,7 +181,7 @@ export function PlaygroundPage({ models }: PlaygroundPageProps) {
           <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#18181B]">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
               <KeyRound className="h-3.5 w-3.5 text-zinc-500" />
-              OpenRouter API Key (BYOK)
+              API Key (BYOK)
             </div>
             <p className="mt-1 flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="h-3 w-3" />
@@ -297,7 +297,7 @@ export function PlaygroundPage({ models }: PlaygroundPageProps) {
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  OpenRouter Chat Playground
+                  SwitchAI Chat Playground
                 </p>
                 <p className="mt-1 max-w-sm text-xs text-zinc-500">
                   Enter your API key on the left, choose a model, and send a message.

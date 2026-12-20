@@ -70,7 +70,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
   }, [enriched, search, hasStatusOnly, hasHqOnly]);
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#080A0C] dark:text-[#FCFCFE]">
+    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       <div className="mx-auto max-w-[1280px] space-y-6 px-4 pb-20 pt-8 sm:px-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -79,7 +79,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
               Providers Directory
             </h1>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              {providers.length} inference providers synced live from OpenRouter&apos;s{' '}
+              {providers.length} inference providers synced live via SwitchAI from the{' '}
               <code className="font-mono text-xs">/api/v1/providers</code> directory.
             </p>
           </div>
@@ -101,7 +101,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search providers..."
-                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
               />
             </div>
 
@@ -134,7 +134,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
             <span className="font-mono text-xs text-zinc-500">
               {filtered.length} of {providers.length} providers
             </span>
-            <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111418]">
+            <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111622]">
               <button
                 type="button"
                 onClick={() => setViewMode('list')}
@@ -169,7 +169,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
           <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D1014] dark:text-zinc-400">
+                <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D111A] dark:text-zinc-400">
                   <tr>
                     <th className="px-4 py-2.5">Provider</th>
                     <th className="px-4 py-2.5">Slug</th>
@@ -258,7 +258,7 @@ export function ProvidersPage({ providers, models, loading }: ProvidersPageProps
             {filtered.map((p) => (
               <div
                 key={p.slug}
-                className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 dark:border-white/10 dark:bg-[#0D1014]"
+                className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 dark:border-white/10 dark:bg-[#0D111A]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">

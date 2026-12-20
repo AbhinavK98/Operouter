@@ -47,7 +47,7 @@ export function PolicyControlCard() {
   const allowedCount = statuses.filter((p) => p.allowed).length;
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-white/10 dark:bg-[#0D111A]">
       <div className="mb-4 flex items-center justify-between text-xs">
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">Production</span>
         <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -56,7 +56,7 @@ export function PolicyControlCard() {
       </div>
 
       <div className="space-y-3 text-xs">
-        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 dark:border-white/10 dark:bg-[#12161B]">
+        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 dark:border-white/10 dark:bg-[#121826]">
           <span className="text-zinc-700 dark:text-zinc-300">Zero data retention</span>
           <button
             type="button"
@@ -69,14 +69,14 @@ export function PolicyControlCard() {
             }`}
           >
             <div
-              className={`h-4 w-4 rounded-full bg-white transition-transform dark:bg-[#09090B] ${
+              className={`h-4 w-4 rounded-full bg-white transition-transform dark:bg-[#07090E] ${
                 zdrOnly ? 'translate-x-4' : 'translate-x-0'
               }`}
             />
           </button>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 dark:border-white/10 dark:bg-[#12161B]">
+        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 dark:border-white/10 dark:bg-[#121826]">
           <span className="text-zinc-700 dark:text-zinc-300">Allow prompt training</span>
           <button
             type="button"
@@ -89,14 +89,14 @@ export function PolicyControlCard() {
             }`}
           >
             <div
-              className={`h-4 w-4 rounded-full bg-white transition-transform dark:bg-[#09090B] ${
+              className={`h-4 w-4 rounded-full bg-white transition-transform dark:bg-[#07090E] ${
                 allowTraining ? 'translate-x-4' : 'translate-x-0'
               }`}
             />
           </button>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#12161B]">
+        <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3.5 py-2 dark:border-white/10 dark:bg-[#121826]">
           <span className="text-zinc-700 dark:text-zinc-300">Processing region</span>
           <div
             role="radiogroup"
@@ -126,7 +126,7 @@ export function PolicyControlCard() {
         </div>
 
         {/* Interactive Allowed Providers Strip */}
-        <div className="rounded-lg border border-zinc-200 bg-white px-3.5 py-3 dark:border-white/10 dark:bg-[#12161B]">
+        <div className="rounded-lg border border-zinc-200 bg-white px-3.5 py-3 dark:border-white/10 dark:bg-[#121826]">
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-zinc-700 dark:text-zinc-300">Allowed providers</span>
             <span className="font-mono text-[10px] tabular-nums text-zinc-500 dark:text-zinc-400">

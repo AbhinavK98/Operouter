@@ -188,7 +188,7 @@ export function ProviderDetailDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0B0D0F]"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0A0E17]"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-6 py-4 dark:border-white/10">
@@ -263,7 +263,7 @@ export function ProviderDetailDrawer({
               <div>
                 <Link
                   to={`/chat?model=${encodeURIComponent(model.id)}`}
-                  className="inline-flex h-9 items-center gap-2 rounded-md bg-[#C4F042] px-4 text-xs font-semibold text-[#09090B] transition-opacity hover:opacity-90"
+                  className="inline-flex h-9 items-center gap-2 rounded-md bg-[var(--brand)] px-4 text-xs font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90"
                 >
                   Use this endpoint directly
                 </Link>
@@ -571,7 +571,7 @@ export function ProviderDetailDrawer({
               {activityBars.length > 0 && (
                 <section className="space-y-2.5">
                   <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    Tokens processed on OpenRouter
+                    Tokens processed on SwitchAI
                   </h3>
                   <div className="rounded-lg border border-zinc-200 bg-zinc-50/40 p-3 dark:border-white/10 dark:bg-white/[0.02]">
                     <StackedBarChart

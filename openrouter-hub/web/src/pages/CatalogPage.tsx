@@ -314,7 +314,7 @@ export function CatalogPage({
               onClick={() => setFilters({ ...filters, freeOnly: !filters.freeOnly })}
               className={`h-9 rounded-md border px-3 text-xs font-medium transition-colors ${
                 filters.freeOnly
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[#C4F042] dark:bg-[#C4F042] dark:text-[#09090B]'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[var(--brand)] dark:bg-[var(--brand)] dark:text-[var(--brand-fg)]'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#141518] dark:text-zinc-300'
               }`}
             >
@@ -326,7 +326,7 @@ export function CatalogPage({
               onClick={() => setFilters({ ...filters, favoritesOnly: !filters.favoritesOnly })}
               className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors ${
                 filters.favoritesOnly
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[#C4F042] dark:bg-[#C4F042] dark:text-[#09090B]'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[var(--brand)] dark:bg-[var(--brand)] dark:text-[var(--brand-fg)]'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#141518] dark:text-zinc-300'
               }`}
             >
@@ -343,7 +343,7 @@ export function CatalogPage({
                   title={`${mode} view`}
                   className={`relative inline-flex h-7 items-center gap-1 rounded px-2.5 text-xs font-medium capitalize transition-colors ${
                     viewMode === mode
-                      ? 'text-zinc-900 dark:text-[#09090B]'
+                      ? 'text-zinc-900 dark:text-[var(--brand-fg)]'
                       : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-400'
                   }`}
                 >
@@ -351,7 +351,7 @@ export function CatalogPage({
                     <motion.span
                       layoutId="view-mode-pill"
                       transition={{ duration: 0.15, ease: 'easeOut' }}
-                      className="absolute inset-0 rounded bg-white shadow-sm dark:bg-[#C4F042]"
+                      className="absolute inset-0 rounded bg-white shadow-sm dark:bg-[var(--brand)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1">
@@ -378,7 +378,7 @@ export function CatalogPage({
                   onClick={() => setModalityTab(mod)}
                   className={`relative shrink-0 pb-2.5 text-xs font-medium capitalize transition-colors ${
                     active
-                      ? 'text-zinc-900 dark:text-[#C4F042]'
+                      ? 'text-zinc-900 dark:text-[var(--brand)]'
                       : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
                   }`}
                 >
@@ -390,7 +390,7 @@ export function CatalogPage({
                     <motion.span
                       layoutId="catalog-modality-underline"
                       transition={{ duration: 0.15, ease: 'easeOut' }}
-                      className="absolute inset-x-0 -bottom-px h-0.5 bg-zinc-900 dark:bg-[#C4F042]"
+                      className="absolute inset-x-0 -bottom-px h-0.5 bg-zinc-900 dark:bg-[var(--brand)]"
                     />
                   )}
                 </button>
@@ -407,7 +407,7 @@ export function CatalogPage({
           {loading ? (
             <CatalogSkeleton />
           ) : filteredModels.length === 0 ? (
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-10 text-center dark:border-zinc-800 dark:bg-[#111215]">
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-10 text-center dark:border-zinc-800 dark:bg-[#0D111A]">
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                 No models match your filters
               </p>

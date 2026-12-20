@@ -8,7 +8,7 @@ interface UseYourAgentButtonProps {
 }
 
 function buildAgentPrompt(totalModels: number): string {
-  return `Set up OpenRouter in this project so I can call ${totalModels > 0 ? `${totalModels}+` : '700+'} AI models through one OpenAI-compatible endpoint.
+  return `Set up SwitchAI in this project so I can call ${totalModels > 0 ? `${totalModels}+` : '700+'} AI models through one OpenAI-compatible endpoint.
 
 1. Read OPENROUTER_API_KEY from environment variables (never hardcode keys).
 2. Configure the OpenAI client or fetch helper with:
@@ -78,7 +78,7 @@ export function UseYourAgentButton({ totalModels = 0, className }: UseYourAgentB
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0D1014]"
+              className="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0D111A]"
             >
               <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-white/10">
                 <div className="flex items-center gap-2">

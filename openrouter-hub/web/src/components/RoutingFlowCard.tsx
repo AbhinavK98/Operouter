@@ -126,7 +126,7 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
 
       {targets.length === 0 ? (
         <div className="flex h-[232px] items-center justify-center font-mono text-xs text-zinc-500">
-          Fetching canonical live models from OpenRouter...
+          Fetching live models for SwitchAI...
         </div>
       ) : (
         <div className="relative grid grid-cols-12 items-center gap-2">
@@ -183,19 +183,18 @@ export function RoutingFlowCard({ models }: RoutingFlowCardProps) {
               );
             })}
 
-            {/* Central circular router hub */}
+            {/* Central circular SwitchAI router hub */}
             <circle
               cx="104"
               cy="116"
               r="18"
-              className="fill-white stroke-zinc-300 dark:fill-[#14161A] dark:stroke-white/20"
-              strokeWidth="1.2"
+              className="fill-white stroke-cyan-500/40 dark:fill-[#111622] dark:stroke-cyan-400/40"
+              strokeWidth="1.5"
             />
             <path
-              d="M95 116H100L105 111H112M95 116H100L105 121H112"
-              stroke="currentColor"
-              className="text-zinc-900 dark:text-white"
-              strokeWidth="1.8"
+              d="M97 112.5h14l-4-4M111 119.5H97l4 4"
+              stroke="var(--brand)"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

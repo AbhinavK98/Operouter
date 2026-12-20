@@ -97,7 +97,7 @@ export function App() {
         );
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch live OpenRouter catalog.');
+      setError(err instanceof Error ? err.message : 'Failed to fetch live SwitchAI catalog.');
     } finally {
       setLoading(false);
       setIsRefreshing(false);
@@ -135,7 +135,7 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100">
+      <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-zinc-100">
         <Navbar
           darkMode={darkMode}
           onToggleDarkMode={() => setThemeMode(darkMode ? 'light' : 'dark')}

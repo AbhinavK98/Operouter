@@ -61,11 +61,11 @@ const HERO_RINGS: RingDef[] = [
 ];
 
 const LAB_NODES: LabNodeDef[] = [
-  { id: 'deepseek', ringId: 'r1', angleDeg: 342, provider: 'deepseek', label: 'DeepSeek', color: '#3B82F6', highlightRing: '#C4F042', baseSatellites: 18, cloudRadius: 68, glyph: 'wave' },
+  { id: 'deepseek', ringId: 'r1', angleDeg: 342, provider: 'deepseek', label: 'DeepSeek', color: '#3B82F6', highlightRing: '#22D3EE', baseSatellites: 18, cloudRadius: 68, glyph: 'wave' },
   { id: 'anthropic', ringId: 'r1', angleDeg: 52, provider: 'anthropic', label: 'Anthropic', color: '#F4F4F5', baseSatellites: 16, cloudRadius: 62, glyph: 'lambda' },
   { id: 'google', ringId: 'r1', angleDeg: 132, provider: 'google', label: 'Google', color: '#38BDF8', baseSatellites: 16, cloudRadius: 56, glyph: 'spark' },
-  { id: 'openai', ringId: 'r2', angleDeg: 150, provider: 'openai', label: 'OpenAI', color: '#FFFFFF', highlightRing: '#C4F042', baseSatellites: 22, cloudRadius: 76, glyph: 'burst' },
-  { id: 'mistral', ringId: 'r2', angleDeg: 102, provider: 'mistralai', label: 'Mistral', color: '#F97316', highlightRing: '#C4F042', baseSatellites: 14, cloudRadius: 50, glyph: 'bars' },
+  { id: 'openai', ringId: 'r2', angleDeg: 150, provider: 'openai', label: 'OpenAI', color: '#FFFFFF', highlightRing: '#22D3EE', baseSatellites: 22, cloudRadius: 76, glyph: 'burst' },
+  { id: 'mistral', ringId: 'r2', angleDeg: 102, provider: 'mistralai', label: 'Mistral', color: '#F97316', highlightRing: '#22D3EE', baseSatellites: 14, cloudRadius: 50, glyph: 'bars' },
   { id: 'nvidia', ringId: 'r2', angleDeg: 256, provider: 'nvidia', label: 'NVIDIA', color: '#84CC16', baseSatellites: 16, cloudRadius: 60, glyph: 'orbit' },
   { id: 'meta', ringId: 'r2', angleDeg: 212, provider: 'meta-llama', label: 'Meta', color: '#60A5FA', baseSatellites: 18, cloudRadius: 64, glyph: 'infinity' },
   { id: 'z-ai', ringId: 'r3', angleDeg: 34, provider: 'z-ai', label: 'Z.AI', color: '#E4E4E7', baseSatellites: 14, cloudRadius: 48, glyph: 'letterZ' },
@@ -73,7 +73,7 @@ const LAB_NODES: LabNodeDef[] = [
   { id: 'qwen', ringId: 'r3', angleDeg: 312, provider: 'qwen', label: 'Qwen', color: '#A78BFA', baseSatellites: 16, cloudRadius: 52, glyph: 'hex' },
   { id: 'reka', ringId: 'r3', angleDeg: 118, provider: 'rekaai', label: 'Reka', color: '#E5E7EB', baseSatellites: 10, cloudRadius: 36, glyph: 'diamond' },
   { id: 'elevenlabs', ringId: 'r4', angleDeg: 136, provider: 'elevenlabs', label: 'ElevenLabs', color: '#F4F4F5', baseSatellites: 12, cloudRadius: 40, glyph: 'bars' },
-  { id: 'minimax', ringId: 'r4', angleDeg: 182, provider: 'minimax', label: 'MiniMax', color: '#C4F042', baseSatellites: 12, cloudRadius: 40, glyph: 'pulse' },
+  { id: 'minimax', ringId: 'r4', angleDeg: 182, provider: 'minimax', label: 'MiniMax', color: '#22D3EE', baseSatellites: 12, cloudRadius: 40, glyph: 'pulse' },
   { id: 'amazon', ringId: 'r4', angleDeg: 66, provider: 'amazon', label: 'Amazon', color: '#F59E0B', baseSatellites: 12, cloudRadius: 40, glyph: 'wave' },
   { id: 'cohere', ringId: 'r4', angleDeg: 344, provider: 'cohere', label: 'Cohere', color: '#34D399', baseSatellites: 12, cloudRadius: 42, glyph: 'rings' },
   { id: 'perplexity', ringId: 'r4', angleDeg: 286, provider: 'perplexity', label: 'Perplexity', color: '#2DD4BF', baseSatellites: 12, cloudRadius: 40, glyph: 'prism' },
@@ -219,12 +219,12 @@ interface HeroOrbitStageProps {
  * Full-bleed interactive OpenRouter hero orbital constellation.
  * Every provider node AND every satellite dot in its molecular cloud is
  * mapped to a real live OpenRouter model. Hovering or clicking any node or
- * satellite illuminates the entire molecule in `#C4F042`, pauses orbital
+ * satellite illuminates the entire molecule in `#22D3EE`, pauses orbital
  * drift smoothly, displays a live model info popover, and links straight to
  * `/models/:author/:slug`.
  */
 export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChange }: HeroOrbitStageProps) {
-  const brandHex = darkMode ? '#C4F042' : '#6318FF';
+  const brandHex = darkMode ? '#22D3EE' : '#0284C7';
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -375,12 +375,13 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
       className="absolute inset-0 overflow-hidden"
       onClick={clearSelection}
     >
-      {/* Atmospheric sheen centered behind sculpted OR emblem */}
+      {/* Atmospheric cyan-indigo sheen centered behind sculpted SwitchAI emblem */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'radial-gradient(ellipse 46% 58% at 67.5% 50%, rgba(110, 120, 130, 0.14), rgba(16, 22, 22, 0.08) 45%, transparent 74%)',
+          background: darkMode
+            ? 'radial-gradient(ellipse 46% 58% at 67.5% 50%, rgba(34, 211, 238, 0.14), rgba(99, 102, 241, 0.08) 45%, transparent 74%)'
+            : 'radial-gradient(ellipse 46% 58% at 67.5% 50%, rgba(2, 132, 199, 0.12), rgba(79, 70, 229, 0.06) 45%, transparent 74%)',
         }}
       />
 
@@ -423,47 +424,47 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
           />
         ))}
 
-        {/* Frameless sculpted interlocking chrome "OR" emblem */}
-        <g transform={`translate(${CX - 96}, ${CY - 58})`} pointerEvents="none">
+        {/* Frameless sculpted metallic SwitchAI dual-arrow emblem */}
+        <g transform={`translate(${CX - 62}, ${CY - 62})`} pointerEvents="none">
+          <defs>
+            <linearGradient id="saCoreAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={brandHex} />
+              <stop offset="100%" stopColor={darkMode ? '#818CF8' : '#4F46E5'} />
+            </linearGradient>
+          </defs>
           <rect
             x="4"
-            y="14"
-            width="86"
-            height="86"
-            rx="43"
+            y="4"
+            width="116"
+            height="116"
+            rx="34"
             fill="url(#orMetalFill)"
             stroke="url(#orMetalEdge)"
             strokeWidth="2.1"
           />
           <rect
-            x="27"
-            y="37"
-            width="40"
-            height="40"
-            rx="20"
+            x="20"
+            y="20"
+            width="84"
+            height="84"
+            rx="22"
             fill="url(#orCutout)"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1.2"
+            stroke="url(#saCoreAccent)"
+            strokeOpacity="0.45"
+            strokeWidth="1.4"
           />
           <path
-            d="M84 18 H146 C168 18 181 30 181 48 C181 62 171 71 156 75 L183 99 H150 L127 76 H110 V99 H84 V18 Z M110 38 V57 H141 C150 57 156 53 156 47.5 C156 42 150 38 141 38 H110 Z"
-            fill="url(#orMetalFill)"
-            stroke="url(#orMetalEdge)"
-            strokeWidth="2.1"
+            d="M36 50 H86 L72 36 M88 74 H38 L52 88"
+            stroke="url(#saCoreAccent)"
+            strokeWidth="7.5"
+            strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M34 18 H62 M102 22 H146"
+            d="M28 16 H84"
             stroke="#FFFFFF"
-            strokeOpacity="0.62"
+            strokeOpacity="0.6"
             strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M28 96 C44 101 64 101 78 95"
-            stroke={brandHex}
-            strokeOpacity="0.55"
-            strokeWidth="1.6"
             strokeLinecap="round"
           />
         </g>
@@ -523,7 +524,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                           r={d.r + 5.5}
                           stroke={brandHex}
                           strokeWidth="1.4"
-                          fill={darkMode ? 'rgba(196, 240, 66, 0.16)' : 'rgba(99, 24, 255, 0.14)'}
+                          fill={darkMode ? 'rgba(34, 211, 238, 0.16)' : 'rgba(2, 132, 199, 0.14)'}
                           pointerEvents="none"
                         />
                       )}
@@ -594,8 +595,8 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                       cx="0"
                       cy="0"
                       r={20}
-                      fill={darkMode ? 'rgba(196, 240, 66, 0.14)' : 'rgba(99, 24, 255, 0.12)'}
-                      stroke={darkMode ? 'rgba(196, 240, 66, 0.45)' : 'rgba(99, 24, 255, 0.45)'}
+                      fill={darkMode ? 'rgba(34, 211, 238, 0.14)' : 'rgba(2, 132, 199, 0.12)'}
+                      stroke={darkMode ? 'rgba(34, 211, 238, 0.45)' : 'rgba(2, 132, 199, 0.45)'}
                       strokeWidth="1"
                       pointerEvents="none"
                     />
@@ -657,7 +658,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
         className="pointer-events-none absolute inset-0 hidden dark:block"
         style={{
           background:
-            'linear-gradient(90deg, #060708 0%, #060708 18%, rgba(6,7,8,0.82) 33%, rgba(6,7,8,0.22) 50%, rgba(6,7,8,0) 66%)',
+            'linear-gradient(90deg, #06080D 0%, #06080D 18%, rgba(6,8,13,0.82) 33%, rgba(6,8,13,0.22) 50%, rgba(6,8,13,0) 66%)',
         }}
       />
       <div
@@ -697,7 +698,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
                   e.stopPropagation();
                   if (activeTarget.model) navigate(`/models/${activeTarget.model.id}`);
                 }}
-                className="pointer-events-auto w-56 cursor-pointer rounded-lg border border-zinc-200 bg-white/95 p-3 shadow-2xl backdrop-blur-md transition-colors hover:border-[#C4F042]/60 dark:border-white/15 dark:bg-[#141518]/95"
+                className="pointer-events-auto w-56 cursor-pointer rounded-lg border border-zinc-200 bg-white/95 p-3 shadow-2xl backdrop-blur-md transition-colors hover:border-[var(--brand-border)] dark:border-white/15 dark:bg-[#141518]/95"
               >
                 {(() => {
                   const m = activeTarget.model;
@@ -735,7 +736,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
 
                       <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
                         <span>Pricing</span>
-                        <span className="font-mono tabular-nums text-emerald-600 dark:text-[#C4F042]">
+                        <span className="font-mono tabular-nums text-emerald-600 dark:text-[var(--brand)]">
                           {m
                             ? m.pricing.isFree
                               ? 'Free'

@@ -306,7 +306,7 @@ console.log(completion.choices[0].message.content);`,
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0B0D0F]"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0A0E17]"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-6 py-4 dark:border-white/10">
@@ -340,7 +340,7 @@ console.log(completion.choices[0].message.content);`,
                   </h3>
                 </div>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Create an API key from your OpenRouter dashboard and set it as an environment variable:
+                  Create an API key from your provider dashboard and set it as an environment variable:
                 </p>
                 <a
                   href="https://openrouter.ai/settings/keys"
@@ -360,7 +360,7 @@ console.log(completion.choices[0].message.content);`,
                     title="Copy command"
                   >
                     {copiedKey === 'env' ? (
-                      <Check className="h-3.5 w-3.5 text-[#C4F042]" />
+                      <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
@@ -413,7 +413,7 @@ console.log(completion.choices[0].message.content);`,
                           onClick={() => setSdkTab(tab.id)}
                           className={`whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                             sdkTab === tab.id
-                              ? 'bg-[#C4F042]/15 text-lime-800 dark:text-[#C4F042]'
+                              ? 'bg-[var(--brand-soft)] text-sky-700 dark:text-[var(--brand)]'
                               : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
                           }`}
                         >
@@ -463,7 +463,7 @@ console.log(completion.choices[0].message.content);`,
                     title="Copy streaming snippet"
                   >
                     {copiedKey === 'stream' ? (
-                      <Check className="h-3.5 w-3.5 text-[#C4F042]" />
+                      <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
@@ -500,7 +500,7 @@ console.log(completion.choices[0].message.content);`,
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2 font-mono text-[11px]">
-                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-700 dark:text-[#C4F042]">
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-700 dark:text-[var(--brand)]">
                             POST
                           </span>
                           <span className="truncate text-zinc-800 dark:text-zinc-200">
@@ -577,7 +577,7 @@ console.log(completion.choices[0].message.content);`,
               >
                 {copiedKey === 'llms' ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#C4F042]" />
+                    <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
                     Copied LLMs.txt
                   </>
                 ) : (

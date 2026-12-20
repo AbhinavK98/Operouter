@@ -7,7 +7,7 @@ import type {
 } from '../types/catalog';
 import { formatTokensCompact } from '../lib/format';
 
-const SERIES_COLORS = ['#C4F042', '#38BDF8', '#A78BFA', '#FB923C', '#34D399'];
+const SERIES_COLORS = ['#22D3EE', '#38BDF8', '#A78BFA', '#FB923C', '#34D399'];
 
 function shortTimestamp(raw: string): string {
   const parts = raw.split(' ');
@@ -34,7 +34,7 @@ export function PercentileLineChart({
 
   if (data.length < 2) {
     return (
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
         <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
         <div className="mt-6 text-center font-mono text-[11px] text-zinc-400">
           No telemetry points available yet.
@@ -53,7 +53,7 @@ export function PercentileLineChart({
   const plotH = H - PAD_T - PAD_B;
 
   const keys = [
-    { key: 'p50', label: 'P50', color: '#C4F042' },
+    { key: 'p50', label: 'P50', color: '#22D3EE' },
     { key: 'p75', label: 'P75', color: '#38BDF8' },
     { key: 'p90', label: 'P90', color: '#A78BFA' },
     { key: 'p99', label: 'P99', color: '#FB923C' },
@@ -79,7 +79,7 @@ export function PercentileLineChart({
   };
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
@@ -195,7 +195,7 @@ export function ActivityBarChart({ data }: ActivityBarChartProps) {
 
   if (data.length === 0) {
     return (
-      <div className="rounded-lg border border-zinc-200 bg-white p-6 text-center font-mono text-xs text-zinc-400 dark:border-zinc-800 dark:bg-[#111215]">
+      <div className="rounded-lg border border-zinc-200 bg-white p-6 text-center font-mono text-xs text-zinc-400 dark:border-zinc-800 dark:bg-[#0D111A]">
         No historical activity telemetry returned for this model.
       </div>
     );
@@ -208,7 +208,7 @@ export function ActivityBarChart({ data }: ActivityBarChartProps) {
   const active = hoverIdx !== null ? data[hoverIdx] : data[data.length - 1];
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -226,7 +226,7 @@ export function ActivityBarChart({ data }: ActivityBarChartProps) {
             Prompt
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-sm bg-[#C4F042]" />
+            <span className="h-2 w-2 rounded-sm bg-[var(--brand)]" />
             Completion
           </span>
         </div>
@@ -256,7 +256,7 @@ export function ActivityBarChart({ data }: ActivityBarChartProps) {
                 style={{ height: `${totalPct}%` }}
               >
                 <div
-                  className="w-full bg-[#C4F042]"
+                  className="w-full bg-[var(--brand)]"
                   style={{ height: `${Math.max(compPct, d.completionTokens > 0 ? 4 : 0)}%` }}
                 />
                 <div className="w-full flex-1 bg-zinc-400 dark:bg-zinc-700" />
@@ -290,7 +290,7 @@ export function UptimeStripChart({
   const active = hoverIdx !== null ? shown[hoverIdx] : null;
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -363,7 +363,7 @@ export function ProviderRateChart({
 
   if (data.length < 2 || seriesKeys.length === 0) {
     return (
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+      <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
         <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
         <div className="mt-6 text-center font-mono text-[11px] text-zinc-400">
           No per-provider rate series available yet.
@@ -395,7 +395,7 @@ export function ProviderRateChart({
   const active = hoverIdx !== null ? data[hoverIdx] : data[data.length - 1];
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#111215]">
+    <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#0D111A]">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
         <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tabular-nums">

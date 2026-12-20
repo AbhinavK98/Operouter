@@ -208,7 +208,7 @@ export async function loadCatalog(_forceRefresh = false): Promise<{
   ]);
 
   if (!modelsRes.ok) {
-    throw new Error(`OpenRouter API returned HTTP ${modelsRes.status}`);
+    throw new Error(`Upstream catalog API returned HTTP ${modelsRes.status}`);
   }
 
   const modelsJson = (await modelsRes.json()) as { data?: RawOpenRouterModel[] };

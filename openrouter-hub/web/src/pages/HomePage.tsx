@@ -169,9 +169,9 @@ export function HomePage({
   );
 
   return (
-    <div className="bg-white text-zinc-900 dark:bg-[#080A0C] dark:text-[#FCFCFE]">
+    <div className="bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       {/* 1. Full-Bleed Hero with Sweeping Orbital Constellation */}
-      <section className="relative min-h-[540px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#060708] sm:min-h-[580px]">
+      <section className="relative min-h-[540px] overflow-hidden border-b border-zinc-200 bg-white dark:border-white/[0.06] dark:bg-[#06080D] sm:min-h-[580px]">
         <HeroOrbitStage models={models} isPaused={orbitPaused} darkMode={darkMode} />
 
         <div className="pointer-events-none relative z-30 mx-auto flex min-h-[540px] max-w-[1320px] items-center px-6 py-16 sm:min-h-[580px] sm:px-10">
@@ -243,7 +243,7 @@ export function HomePage({
                 type="button"
                 onClick={onRefresh}
                 disabled={isRefreshing}
-                aria-label="Refresh live OpenRouter API data"
+                aria-label="Refresh live SwitchAI catalog data"
                 className="inline-flex items-center gap-1 rounded border border-zinc-200 px-1.5 py-0.5 text-[10px] hover:text-zinc-900 disabled:opacity-50 dark:border-white/10 dark:hover:text-zinc-200"
               >
                 <RefreshCw className={`h-2.5 w-2.5 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -348,7 +348,7 @@ export function HomePage({
               <Link
                 key={model.id}
                 to={`/models/${model.id}`}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/40 px-4 py-3.5 transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20 dark:hover:bg-[#13171C]"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50/40 px-4 py-3.5 transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20 dark:hover:bg-[#13171C]"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <ProviderIcon provider={model.provider} size="md" />
@@ -415,7 +415,7 @@ export function HomePage({
               cheaper. Get all three.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              OpenRouter picks the model and provider for each request using live data from across
+              SwitchAI picks the model and provider for each request using live data from across
               the marketplace, so your responses come back faster, fail less, and only cost what
               the task needs.
             </p>
@@ -520,15 +520,15 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 8. "What people build on OpenRouter" 3-Column App Showcase */}
+      {/* 8. "Built on SwitchAI" 3-Column App Showcase */}
       <section className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
-              What people build on OpenRouter
+              Built on SwitchAI
             </h2>
             <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
-              250k+ apps using OpenRouter with 4.2M+ users globally
+              Explore top apps and autonomous agents powered by SwitchAI
             </p>
           </div>
           <Link
@@ -546,7 +546,7 @@ export function HomePage({
             href="https://replit.com/"
             target="_blank"
             rel="noreferrer"
-            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
           >
             <div className="flex h-44 items-center justify-center bg-[#101214]">
               <div className="flex items-center gap-2.5 text-white transition-transform duration-200 group-hover:scale-105">
@@ -580,7 +580,7 @@ export function HomePage({
             href="https://hermes-agent.nousresearch.com/"
             target="_blank"
             rel="noreferrer"
-            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
           >
             <div className="flex h-44 items-center justify-center bg-[#0C0B0A]">
               <span className="font-mono text-lg font-black tracking-[0.08em] text-amber-400 drop-shadow-[0_2px_10px_rgba(245,158,11,0.35)] transition-transform duration-200 group-hover:scale-105">
@@ -607,7 +607,7 @@ export function HomePage({
             href="https://cline.bot/"
             target="_blank"
             rel="noreferrer"
-            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+            className="group overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50/40 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
           >
             <div
               className="flex h-44 items-center justify-center bg-[#181B22]"
@@ -659,24 +659,33 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 9. Bottom CTA Banner with Concentric Orbit Rings + OR Monogram */}
+      {/* 9. Bottom CTA Banner with Concentric Orbit Rings + SwitchAI Monogram */}
       <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
-        <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/70 px-8 py-12 dark:border-white/10 dark:bg-[#0D1014] sm:px-12">
-          {/* Concentric elliptical rings + glowing dual-theme OR emblem on right half */}
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-sky-50/50 px-8 py-12 dark:border-white/10 dark:from-[#0D111A] dark:to-[#0E1322] sm:px-12">
+          {/* Concentric elliptical rings + glowing cyan-indigo SwitchAI emblem */}
           <svg
             aria-hidden="true"
             viewBox="0 0 520 260"
-            className="pointer-events-none absolute -right-10 top-1/2 hidden h-[280px] w-[520px] -translate-y-1/2 opacity-80 md:block"
+            className="pointer-events-none absolute -right-10 top-1/2 hidden h-[280px] w-[520px] -translate-y-1/2 opacity-90 md:block"
             fill="none"
           >
-            <ellipse cx="320" cy="130" rx="88" ry="44" stroke="currentColor" className="text-zinc-300 dark:text-white/[0.08]" />
-            <ellipse cx="320" cy="130" rx="150" ry="74" stroke="currentColor" className="text-zinc-300 dark:text-white/[0.06]" />
-            <ellipse cx="320" cy="130" rx="220" ry="108" stroke="currentColor" className="text-zinc-300 dark:text-white/[0.04]" />
-            <g transform="translate(292, 108)">
-              <rect x="0" y="6" width="28" height="28" rx="14" stroke="var(--brand)" strokeWidth="7" />
+            <defs>
+              <linearGradient id="saCtaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--brand)" />
+                <stop offset="100%" stopColor="var(--brand-secondary)" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="320" cy="130" rx="88" ry="44" stroke="currentColor" className="text-slate-300 dark:text-cyan-300/15" />
+            <ellipse cx="320" cy="130" rx="150" ry="74" stroke="currentColor" className="text-slate-300 dark:text-indigo-300/12" />
+            <ellipse cx="320" cy="130" rx="220" ry="108" stroke="currentColor" className="text-slate-300 dark:text-white/[0.06]" />
+            <g transform="translate(292, 102)">
+              <rect x="0" y="0" width="56" height="56" rx="16" fill="url(#saCtaGrad)" />
               <path
-                d="M28 9 H45 C52 9 56 12.5 56 18 C56 22.5 53 25.5 48 26.5 L57 34 H46 L38 27 H33 V34 H28 V9 Z"
-                fill="var(--brand)"
+                d="M15 21h26l-7-7M41 35H15l7 7"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </g>
           </svg>
@@ -707,21 +716,26 @@ export function HomePage({
           <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
             {/* Brand + 3-way Theme Toggle */}
             <div className="col-span-2 md:col-span-1">
-              <Link to="/" className="inline-flex items-center gap-2 text-zinc-900 dark:text-white">
-                <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--brand)] text-[var(--brand-fg)]">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <Link to="/" className="inline-flex items-center gap-2 text-slate-900 dark:text-white">
+                <span
+                  className="flex h-6 w-6 items-center justify-center rounded-md text-white"
+                  style={{ background: 'linear-gradient(135deg, var(--brand) 0%, var(--brand-secondary) 100%)' }}
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
-                      d="M4 12H9L14 7H20M4 12H9L14 17H20"
+                      d="M7 8h10l-3-3M17 16H7l3 3"
                       stroke="currentColor"
-                      strokeWidth="2.6"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                   </svg>
                 </span>
-                <span className="text-sm font-semibold tracking-tight">openrouter</span>
+                <span className="font-display text-sm font-bold tracking-tight">
+                  Switch<span className="text-[var(--brand)]">AI</span>
+                </span>
               </Link>
-              <p className="mt-3 text-xs text-zinc-500">© 2026 OpenRouter Hub</p>
+              <p className="mt-3 text-xs text-zinc-500">© 2026 SwitchAI</p>
 
               <div
                 role="radiogroup"
@@ -816,20 +830,18 @@ export function HomePage({
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 dark:border-white/[0.08] sm:flex-row sm:items-center">
             <div>
               <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                Join the OpenRouter newsletter
+                Stay up to date with SwitchAI
               </div>
               <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                 Model usage data, product updates, and research reports. One email each week.
               </p>
             </div>
-            <a
-              href="https://openrouter.ai/"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/models"
               className="inline-flex h-9 shrink-0 items-center rounded-md bg-[var(--brand)] px-4 text-xs font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90"
             >
-              Subscribe on openrouter.ai
-            </a>
+              Explore live models
+            </Link>
           </div>
         </div>
       </footer>

@@ -274,7 +274,7 @@ export function FilterSidebar(props: FilterSidebarProps) {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] overflow-y-auto border-r border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#09090B] lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] overflow-y-auto border-r border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#07090E] lg:hidden"
             >
               <div className="mb-2 flex justify-end">
                 <button

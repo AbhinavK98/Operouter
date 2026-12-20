@@ -267,7 +267,7 @@ export function PercentileLineChart({
 
       {activePoint && hoverIdx !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-20 min-w-[155px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#111215]/95"
+          className="pointer-events-none absolute top-2 z-20 min-w-[155px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#0D111A]/95"
           style={
             hoverIdx > data.length * 0.55
               ? { left: 8 }
@@ -486,7 +486,7 @@ export function ProviderLineChart({
 
       {activePoint && hoverIdx !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-20 min-w-[165px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#111215]/95"
+          className="pointer-events-none absolute top-2 z-20 min-w-[165px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#0D111A]/95"
           style={hoverIdx > data.length * 0.55 ? { left: 8 } : { right: 8 }}
         >
           <div className="mb-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
@@ -595,7 +595,7 @@ export function AvailabilityBlockBar({
 
       {!compact && active && hoverIdx !== null && (
         <div
-          className="pointer-events-none absolute -top-11 z-20 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] shadow-md dark:border-zinc-700 dark:bg-[#111215]"
+          className="pointer-events-none absolute -top-11 z-20 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] shadow-md dark:border-zinc-700 dark:bg-[#0D111A]"
           style={{
             left: `${Math.min(82, Math.max(4, (hoverIdx / Math.max(1, displayBuckets.length - 1)) * 100))}%`,
             transform: 'translateX(-50%)',
@@ -767,7 +767,7 @@ export function AvailabilityLineChart({
 
       {active && hoverIdx !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-20 rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#111215]/95"
+          className="pointer-events-none absolute top-2 z-20 rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#0D111A]/95"
           style={hoverIdx > buckets.length * 0.55 ? { left: 56 } : { right: 16 }}
         >
           <div className="mb-1 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
@@ -994,7 +994,7 @@ export function StackedBarChart({
 
       {active && hoverIdx !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-20 min-w-[165px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#111215]/95"
+          className="pointer-events-none absolute top-2 z-20 min-w-[165px] rounded-md border border-zinc-200 bg-white/95 p-2.5 text-[11px] shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-[#0D111A]/95"
           style={hoverIdx > bars.length / 2 ? { left: 56 } : { right: 16 }}
         >
           <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">

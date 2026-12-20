@@ -44,9 +44,9 @@ export function ModelCard({
 
   return (
     <div
-      className={`rounded-lg border bg-white px-5 py-4 transition-colors duration-150 dark:bg-[#111215] ${
+      className={`rounded-lg border bg-white px-5 py-4 transition-colors duration-150 dark:bg-[#0D111A] ${
         isCompared
-          ? 'border-zinc-900 dark:border-[#C4F042]'
+          ? 'border-zinc-900 dark:border-[var(--brand)]'
           : 'border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50/70 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-[#16171B]'
       }`}
     >
@@ -62,7 +62,7 @@ export function ModelCard({
           </Link>
 
           {model.pricing.isFree && (
-            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-[#C4F042]">
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-[var(--brand)]">
               free
             </span>
           )}
@@ -80,7 +80,7 @@ export function ModelCard({
           >
             <span className="max-w-[200px] truncate">{model.id}</span>
             {copied ? (
-              <Check className="h-3 w-3 text-emerald-600 dark:text-[#C4F042]" />
+              <Check className="h-3 w-3 text-emerald-600 dark:text-[var(--brand)]" />
             ) : (
               <Copy className="h-3 w-3" />
             )}
@@ -112,7 +112,7 @@ export function ModelCard({
             title={isCompared ? 'Remove from comparison' : 'Compare'}
             className={`rounded-md p-1.5 transition-colors ${
               isCompared
-                ? 'bg-zinc-900 text-white dark:bg-[#C4F042] dark:text-[#09090B]'
+                ? 'bg-zinc-900 text-white dark:bg-[var(--brand)] dark:text-[var(--brand-fg)]'
                 : 'text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200'
             }`}
           >

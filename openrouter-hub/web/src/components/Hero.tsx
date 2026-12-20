@@ -35,7 +35,7 @@ export function Hero({ stats }: HeroProps) {
               <span>
                 {stats
                   ? `${stats.totalModels} models synced • ${stats.freeModels} free • Updated ${formatRelativeTime(stats.lastSyncedAt)}`
-                  : 'Syncing OpenRouter public catalog...'}
+                  : 'Syncing SwitchAI public catalog...'}
               </span>
             </motion.div>
 
@@ -57,7 +57,7 @@ export function Hero({ stats }: HeroProps) {
               transition={{ delay: 0.16, duration: 0.4 }}
               className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base"
             >
-              Explore OpenRouter&apos;s full model catalog, compare pricing and context windows side-by-side,
+              Explore SwitchAI&apos;s full model catalog, compare pricing and context windows side-by-side,
               test prompts in the BYOK playground, and launch any model directly in VS Code.
             </motion.p>
 

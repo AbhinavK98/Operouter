@@ -629,7 +629,7 @@ export function ModelDetailPage({
     return { bars, promptTotal, reasoningTotal, completionOnlyTotal, requestTotal };
   }, [telemetry?.activity, activityMode]);
 
-  // Top Apps stacked chart (Top 5 Apps vs Rest of OpenRouter)
+  // Top Apps stacked chart (Top 5 Apps vs Rest of network)
   const appsChartData = useMemo(() => {
     const topByDate = new Map<string, number>();
     for (const r of telemetry?.topAppsChart ?? []) {
@@ -681,7 +681,7 @@ export function ModelDetailPage({
     return [
       {
         q: `What is ${model.shortName ?? model.name}?`,
-        a: model.description || `${model.name} is hosted via OpenRouter by ${model.authorDisplayName ?? model.provider}.`,
+        a: model.description || `${model.name} is hosted via SwitchAI by ${model.authorDisplayName ?? model.provider}.`,
       },
       {
         q: `Is ${model.shortName ?? model.name} free?`,
@@ -716,7 +716,7 @@ export function ModelDetailPage({
       },
       {
         q: `When was ${model.shortName ?? model.name} released?`,
-        a: `Added to OpenRouter on ${releasedStr}.${
+        a: `Added to SwitchAI on ${releasedStr}.${
           model.knowledgeCutoff ? ` Reported knowledge cutoff: ${model.knowledgeCutoff}.` : ''
         }`,
       },
@@ -809,7 +809,7 @@ export function ModelDetailPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#09090B] dark:text-[#FCFCFE]">
+    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       {/* Sticky Mini-Header on Scroll */}
       <AnimatePresence>
         {showStickyBar && (
@@ -818,7 +818,7 @@ export function ModelDetailPage({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -12, opacity: 0 }}
             transition={{ duration: 0.14 }}
-            className="fixed inset-x-0 top-14 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#09090B]/95"
+            className="fixed inset-x-0 top-14 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#07090E]/95"
           >
             <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
               <div className="flex min-w-0 items-center gap-2.5">
@@ -846,7 +846,7 @@ export function ModelDetailPage({
                 </button>
                 <Link
                   to={`/chat?model=${encodeURIComponent(model.id)}`}
-                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[#C4F042] px-3 text-xs font-semibold text-[#09090B] hover:opacity-90"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[var(--brand)] px-3 text-xs font-semibold text-[var(--brand-fg)] hover:opacity-90"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   Try this model
@@ -952,7 +952,7 @@ export function ModelDetailPage({
                 onClick={handleCompareClick}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors ${
                   isCompared
-                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[#C4F042]/40 dark:bg-[#C4F042]/10 dark:text-[#C4F042]'
+                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-[var(--brand-border)] dark:bg-[var(--brand-soft)] dark:text-[var(--brand)]'
                     : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:bg-white/10'
                 }`}
               >
@@ -971,7 +971,7 @@ export function ModelDetailPage({
 
               <Link
                 to={`/chat?model=${encodeURIComponent(model.id)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#C4F042] px-3.5 text-xs font-semibold text-[#09090B] transition-opacity hover:opacity-90"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--brand)] px-3.5 text-xs font-semibold text-[var(--brand-fg)] transition-opacity hover:opacity-90"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 Try this model
@@ -1074,7 +1074,7 @@ export function ModelDetailPage({
         </div>
 
         {/* Mobile Horizontal Section Strip */}
-        <div className="sticky top-14 z-20 -mx-4 mt-6 flex items-center gap-1 overflow-x-auto border-y border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-white/10 dark:bg-[#09090B]/95 lg:hidden">
+        <div className="sticky top-14 z-20 -mx-4 mt-6 flex items-center gap-1 overflow-x-auto border-y border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-white/10 dark:bg-[#07090E]/95 lg:hidden">
           {sections.map((s) => {
             const Icon = s.icon;
             const active = activeSection === s.id;
@@ -1085,7 +1085,7 @@ export function ModelDetailPage({
                 onClick={() => setActiveSection(s.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-[#C4F042]/15 text-lime-800 dark:text-[#C4F042]'
+                    ? 'bg-[var(--brand-soft)] text-sky-700 dark:text-[var(--brand)]'
                     : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1114,7 +1114,7 @@ export function ModelDetailPage({
                     onClick={() => setActiveSection(s.id)}
                     className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
                       active
-                        ? 'bg-[#C4F042]/10 text-lime-800 dark:text-[#C4F042]'
+                        ? 'bg-[var(--brand-soft)] text-sky-700 dark:text-[var(--brand)]'
                         : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-100'
                     }`}
                   >
@@ -1139,9 +1139,9 @@ export function ModelDetailPage({
                   <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                     {endpoints.length <= 1
                       ? endpoints.length === 1
-                        ? 'This model is hosted by one provider. OpenRouter forwards every request without routing.'
+                        ? 'This model is hosted by one provider. Requests forward directly without routing.'
                         : 'Checking active providers serving this model.'
-                      : `Hosted by ${endpoints.length} providers. OpenRouter automatically routes around outages and lets you pick or sort by latency, throughput, or price.`}
+                      : `Hosted by ${endpoints.length} providers. SwitchAI automatically routes around outages and lets you pick or sort by latency, throughput, or price.`}
                   </p>
                 </div>
                 <button
@@ -1168,7 +1168,7 @@ export function ModelDetailPage({
                           aria-label="Model variant"
                           value={model.id}
                           onChange={(e) => navigate(`/models/${e.target.value}`)}
-                          className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                          className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                         >
                           {variantOptions.map((opt) => (
                             <option key={opt.id} value={opt.id}>
@@ -1182,7 +1182,7 @@ export function ModelDetailPage({
 
                     {reasoningEfforts.length > 0 && (
                       <span
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 text-xs text-zinc-600 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-300"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 text-xs text-zinc-600 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-300"
                         title={`Default effort: ${model.reasoningConfig?.defaultReasoningEffort ?? 'auto'}`}
                       >
                         + Reasoning effort:{' '}
@@ -1201,7 +1201,7 @@ export function ModelDetailPage({
                     <div
                       role="radiogroup"
                       aria-label="Latency and throughput percentile"
-                      className="inline-flex rounded-md border border-zinc-200 bg-white p-0.5 dark:border-white/10 dark:bg-[#111316]"
+                      className="inline-flex rounded-md border border-zinc-200 bg-white p-0.5 dark:border-white/10 dark:bg-[#111622]"
                     >
                       {PERCENTILE_KEYS.map((p) => {
                         const active = percentile === p;
@@ -1214,7 +1214,7 @@ export function ModelDetailPage({
                             onClick={() => updateParam('percentile', p === 'p50' ? null : p)}
                             className={`rounded px-2 py-1 font-mono text-[11px] font-medium uppercase transition-colors ${
                               active
-                                ? 'bg-[#C4F042]/20 text-lime-900 dark:text-[#C4F042]'
+                                ? 'bg-[var(--brand-soft)] text-sky-700 dark:text-[var(--brand)]'
                                 : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                             }`}
                           >
@@ -1428,7 +1428,7 @@ export function ModelDetailPage({
                         step={1000}
                         value={inputTokens}
                         onChange={(e) => setInputTokens(Math.max(0, Number(e.target.value)))}
-                        className="h-7 w-24 rounded border border-zinc-200 bg-white px-2 font-mono tabular-nums text-zinc-900 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                        className="h-7 w-24 rounded border border-zinc-200 bg-white px-2 font-mono tabular-nums text-zinc-900 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                       />
                     </label>
                     <label className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
@@ -1439,7 +1439,7 @@ export function ModelDetailPage({
                         step={500}
                         value={outputTokens}
                         onChange={(e) => setOutputTokens(Math.max(0, Number(e.target.value)))}
-                        className="h-7 w-24 rounded border border-zinc-200 bg-white px-2 font-mono tabular-nums text-zinc-900 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                        className="h-7 w-24 rounded border border-zinc-200 bg-white px-2 font-mono tabular-nums text-zinc-900 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                       />
                     </label>
                     <span className="ml-auto font-mono text-sm font-semibold tabular-nums text-zinc-900 dark:text-white">
@@ -1459,7 +1459,7 @@ export function ModelDetailPage({
                     Benchmarks
                   </h2>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    Evaluation indices reported by OpenRouter (Artificial Analysis &amp; arena scores).
+                    Evaluation indices indexed by SwitchAI (Artificial Analysis &amp; arena scores).
                   </p>
                 </div>
 
@@ -1481,7 +1481,7 @@ export function ModelDetailPage({
                         </div>
                         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
                           <div
-                            className="h-full rounded-full bg-[#C4F042]"
+                            className="h-full rounded-full bg-[var(--brand)]"
                             style={{ width: `${Math.min(100, Math.max(2, Number(v)))}%` }}
                           />
                         </div>
@@ -1604,7 +1604,7 @@ export function ModelDetailPage({
                         aria-label="Filter charts by reasoning effort"
                         value={reasoningFilter}
                         onChange={(e) => handlePerfFilterChange(timeRange, e.target.value)}
-                        className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-2.5 pr-7 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                        className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-2.5 pr-7 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                       >
                         <option value="all">All</option>
                         {reasoningEfforts.map((eff) => (
@@ -1624,7 +1624,7 @@ export function ModelDetailPage({
                       onChange={(e) =>
                         handlePerfFilterChange(e.target.value as '3d' | '1w', reasoningFilter)
                       }
-                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                     >
                       <option value="3d">3 days</option>
                       <option value="1w">1 week</option>
@@ -1649,7 +1649,7 @@ export function ModelDetailPage({
                   onExpand={() =>
                     setExpandedChart({
                       kind: 'percentile',
-                      title: 'Throughput percentiles on OpenRouter',
+                      title: 'Throughput percentiles on SwitchAI',
                       unitLabel: 'Throughput (tok/s)',
                       palette: 'throughput',
                       data: telemetry?.throughputSeries ?? [],
@@ -1668,7 +1668,7 @@ export function ModelDetailPage({
                   onExpand={() =>
                     setExpandedChart({
                       kind: 'percentile',
-                      title: 'Latency percentiles on OpenRouter',
+                      title: 'Latency percentiles on SwitchAI',
                       unitLabel: 'Latency (s)',
                       palette: 'latency',
                       data: telemetry?.latencySeries ?? [],
@@ -1687,7 +1687,7 @@ export function ModelDetailPage({
                   onExpand={() =>
                     setExpandedChart({
                       kind: 'percentile',
-                      title: 'End-to-End Latency percentiles on OpenRouter',
+                      title: 'End-to-End Latency percentiles on SwitchAI',
                       unitLabel: 'E2E latency (s)',
                       palette: 'latency',
                       data: telemetry?.latencyE2eSeries ?? [],
@@ -1848,7 +1848,7 @@ export function ModelDetailPage({
                 <div className="mt-3 flex items-center justify-between border-t border-zinc-200 pt-3 text-xs dark:border-white/10">
                   <span className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    OpenRouter Availability
+                    SwitchAI Availability
                   </span>
                   <span className="font-mono font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
                     {formatPct(telemetry?.recentAvailability)}
@@ -1857,7 +1857,7 @@ export function ModelDetailPage({
               </div>
 
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                When an error occurs in an upstream provider, OpenRouter recovers by routing to
+                When an error occurs in an upstream provider, SwitchAI recovers by routing to
                 another healthy provider. Inspect per-provider uptime via the{' '}
                 <a
                   href="https://openrouter.ai/docs/api/reference/list-endpoints-for-a-model"
@@ -1954,7 +1954,7 @@ export function ModelDetailPage({
                         data={appsChartData.bars}
                         series={[
                           { key: 'topApps', label: 'Top 5 Apps', color: '#3B82F6' },
-                          { key: 'rest', label: 'Rest of OpenRouter', color: '#64748B' },
+                          { key: 'rest', label: 'Rest of network', color: '#64748B' },
                         ]}
                         hiddenKeys={hiddenAppsSeries}
                         height={210}
@@ -1964,7 +1964,7 @@ export function ModelDetailPage({
                           {[
                             {
                               key: 'rest',
-                              label: 'Rest of OpenRouter',
+                              label: 'Rest of network',
                               color: '#64748B',
                               val: appsChartData.latestRest,
                             },
@@ -2031,7 +2031,7 @@ export function ModelDetailPage({
                     aria-label="Activity metric"
                     value={activityMode}
                     onChange={(e) => setActivityMode(e.target.value as ActivityMode)}
-                    className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111316] dark:text-zinc-100"
+                    className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                   >
                     <option value="tokens">Tokens</option>
                     <option value="requests">Requests</option>
@@ -2054,7 +2054,7 @@ export function ModelDetailPage({
                               { key: 'reasoning', label: 'Reasoning', color: '#F43F5E' },
                               { key: 'completion', label: 'Completion', color: '#A855F7' },
                             ]
-                          : [{ key: 'requests', label: 'Requests', color: '#C4F042' }]
+                          : [{ key: 'requests', label: 'Requests', color: '#22D3EE' }]
                       }
                       hiddenKeys={hiddenActivitySeries}
                       valueFormatter={
@@ -2129,7 +2129,7 @@ export function ModelDetailPage({
                     <>
                       <div className="flex items-center justify-between px-1.5">
                         <span className="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
-                          <span className="h-2.5 w-2.5 rounded-full bg-[#C4F042]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[var(--brand)]" />
                           Requests
                         </span>
                         <span className="font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
@@ -2266,7 +2266,7 @@ export function ModelDetailPage({
                       More models from{' '}
                       <Link
                         to={`/models?provider=${encodeURIComponent(model.provider)}`}
-                        className="underline decoration-zinc-300 underline-offset-2 hover:text-[#C4F042] dark:decoration-white/25"
+                        className="underline decoration-zinc-300 underline-offset-2 hover:text-[var(--brand)] dark:decoration-white/25"
                       >
                         {authorLabel}
                       </Link>

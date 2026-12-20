@@ -78,7 +78,7 @@ export function AppsPage({ models }: AppsPageProps) {
   }, [apps, category, search]);
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#080A0C] dark:text-[#FCFCFE]">
+    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       <div className="mx-auto max-w-[1280px] space-y-8 px-4 pb-20 pt-8 sm:px-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -87,7 +87,7 @@ export function AppsPage({ models }: AppsPageProps) {
               App &amp; Agent Rankings
             </h1>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Top public apps aggregated live across OpenRouter&apos;s highest-traffic models.
+              Top public apps aggregated live across SwitchAI&apos;s highest-traffic models.
             </p>
           </div>
           <Link
@@ -135,7 +135,7 @@ export function AppsPage({ models }: AppsPageProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search apps..."
-              className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+              className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
             />
           </div>
         </div>
@@ -156,7 +156,7 @@ export function AppsPage({ models }: AppsPageProps) {
                   href={app.url || '#'}
                   target={app.url ? '_blank' : undefined}
                   rel={app.url ? 'noreferrer' : undefined}
-                  className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-[#0D1014] dark:hover:border-white/20"
+                  className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-[#0D111A] dark:hover:border-white/20"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
@@ -197,7 +197,7 @@ export function AppsPage({ models }: AppsPageProps) {
             <section className="overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D1014] dark:text-zinc-400">
+                  <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D111A] dark:text-zinc-400">
                     <tr>
                       <th className="w-14 px-4 py-2.5">Rank</th>
                       <th className="px-4 py-2.5">App</th>

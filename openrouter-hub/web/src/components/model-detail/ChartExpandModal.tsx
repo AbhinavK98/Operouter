@@ -169,7 +169,7 @@ export function ChartExpandModal({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0B0D0F]"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0A0E17]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-zinc-200 px-6 py-4 dark:border-white/10">
               <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">

@@ -134,7 +134,7 @@ export function UsageDashboardCard({ models, stats }: UsageDashboardCardProps) {
     : 0;
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+    <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-white/10 dark:bg-[#0D111A]">
       <div className="flex items-center justify-between text-xs">
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">Live Catalog</span>
         <span className="text-zinc-500 dark:text-zinc-400">

@@ -90,7 +90,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
     AA_COLUMNS.find((c) => c.key === selectedMetric)?.label ?? 'Intelligence';
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#080A0C] dark:text-[#FCFCFE]">
+    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       <div className="mx-auto max-w-[1280px] space-y-8 px-4 pb-20 pt-8 sm:px-6">
         <header className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -100,7 +100,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
                 AI Model Benchmarks
               </h1>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                Live evaluation scores from Artificial Analysis &amp; Design Arena reported in OpenRouter&apos;s public catalog.
+                Live evaluation scores from Artificial Analysis &amp; Design Arena indexed in the live SwitchAI catalog.
               </p>
             </div>
             <Link
@@ -112,19 +112,19 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D1014]">
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D111A]">
               <div className="text-[11px] text-zinc-500">Benchmarked models</div>
               <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
                 {benchmarkModels.length}
               </div>
             </div>
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D1014]">
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D111A]">
               <div className="text-[11px] text-zinc-500">Evaluation indices</div>
               <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
                 {AA_COLUMNS.length}
               </div>
             </div>
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D1014]">
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 dark:border-white/10 dark:bg-[#0D111A]">
               <div className="text-[11px] text-zinc-500">Arena Elo models</div>
               <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
                 {arenaCount}
@@ -173,7 +173,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
                 }`}
               >
                 <span
-                  className={`block h-3 w-3 rounded-full bg-white transition-transform dark:bg-[#09090B] ${
+                  className={`block h-3 w-3 rounded-full bg-white transition-transform dark:bg-[#07090E] ${
                     showPareto ? 'translate-x-3' : 'translate-x-0'
                   }`}
                 />
@@ -182,7 +182,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
             </button>
           </div>
 
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D111A]">
             {loading && benchmarkModels.length === 0 ? (
               <div className="h-72 rounded skeleton-shimmer" />
             ) : (
@@ -210,7 +210,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter models..."
-                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
               />
             </div>
           </div>
@@ -218,7 +218,7 @@ export function BenchmarksPage({ models, loading }: BenchmarksPageProps) {
           <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D1014] dark:text-zinc-400">
+                <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium text-zinc-500 dark:border-white/10 dark:bg-[#0D111A] dark:text-zinc-400">
                   <tr>
                     <th className="px-3.5 py-2.5">Model</th>
                     <th className="px-3 py-2.5 text-right">

@@ -1,0 +1,15 @@
+# Netlify local link state
+.netlify
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local captures & logs
+*.har
+*.log
+
+# Dependencies & OS junk
+node_modules/
+.DS_Store

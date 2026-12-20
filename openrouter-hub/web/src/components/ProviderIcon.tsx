@@ -54,27 +54,27 @@ const PROVIDER_MAP: Record<string, ProviderStyle> = {
   nvidia: { color: '#84CC16', bg: 'rgba(132,204,22,0.14)', glyph: 'orbit' },
   perplexity: { color: '#2DD4BF', bg: 'rgba(45,212,191,0.14)', glyph: 'prism' },
   elevenlabs: { ...MONO_STYLE, glyph: 'bars' },
-  minimax: { color: '#84CC16', bg: 'rgba(196,240,66,0.16)', colorClass: 'text-lime-700 dark:text-[#C4F042]', glyph: 'pulse' },
+  minimax: { color: '#84CC16', bg: 'rgba(34,211,238,0.16)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'pulse' },
   bytedance: { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
   'bytedance-seed': { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
   amazon: { color: '#F59E0B', bg: 'rgba(245,158,11,0.14)', glyph: 'wave' },
   moonshotai: { ...MONO_STYLE, glyph: 'crescent' },
   rekaai: { ...MONO_STYLE, glyph: 'diamond' },
-  recraft: { color: '#A3E635', bg: 'rgba(163,230,53,0.14)', colorClass: 'text-lime-700 dark:text-lime-400', glyph: 'diamond' },
+  recraft: { color: '#A3E635', bg: 'rgba(163,230,53,0.14)', colorClass: 'text-sky-700 dark:text-cyan-400', glyph: 'diamond' },
   'black-forest-labs': { color: '#F472B6', bg: 'rgba(244,114,182,0.14)', glyph: 'prism' },
   xiaomi: { color: '#F97316', bg: 'rgba(249,115,22,0.14)', glyph: 'bolt' },
   liquid: { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', glyph: 'rings' },
   nousresearch: { color: '#C084FC', bg: 'rgba(192,132,252,0.14)', glyph: 'spark' },
   microsoft: { color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', glyph: 'grid' },
   'ibm-granite': { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'bars' },
-  'prime-intellect': { color: '#C4F042', bg: 'rgba(196,240,66,0.14)', colorClass: 'text-lime-700 dark:text-[#C4F042]', glyph: 'orbit' },
+  'prime-intellect': { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'orbit' },
   tencent: { color: '#60A5FA', bg: 'rgba(96,165,250,0.14)', glyph: 'wave' },
   baidu: { color: '#3B82F6', bg: 'rgba(59,130,246,0.14)', glyph: 'rings' },
   stepfun: { color: '#34D399', bg: 'rgba(52,211,153,0.14)', glyph: 'bolt' },
-  openrouter: { color: '#C4F042', bg: 'rgba(196,240,66,0.14)', colorClass: 'text-lime-700 dark:text-[#C4F042]', glyph: 'orbit' },
+  openrouter: { color: '#22D3EE', bg: 'rgba(34,211,238,0.14)', colorClass: 'text-sky-700 dark:text-[var(--brand)]', glyph: 'orbit' },
 };
 
-const FALLBACK_COLORS = ['#60A5FA', '#34D399', '#A78BFA', '#38BDF8', '#FB923C', '#F472B6', '#C4F042'];
+const FALLBACK_COLORS = ['#60A5FA', '#34D399', '#A78BFA', '#38BDF8', '#FB923C', '#F472B6', '#22D3EE'];
 const FALLBACK_GLYPHS: ProviderStyle['glyph'][] = ['diamond', 'hex', 'rings', 'prism', 'pulse', 'cross', 'spark'];
 
 function resolveProviderStyle(provider: string): ProviderStyle {

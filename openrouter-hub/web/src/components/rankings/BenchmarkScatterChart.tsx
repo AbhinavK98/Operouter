@@ -275,7 +275,7 @@ export function BenchmarkScatterChart({
 
       {hovered && (
         <div
-          className="pointer-events-none absolute top-7 z-20 min-w-[190px] rounded-lg border border-zinc-200 bg-white/95 p-3 text-xs shadow-xl backdrop-blur dark:border-white/15 dark:bg-[#111418]/95"
+          className="pointer-events-none absolute top-7 z-20 min-w-[190px] rounded-lg border border-zinc-200 bg-white/95 p-3 text-xs shadow-xl backdrop-blur dark:border-white/15 dark:bg-[#111622]/95"
           style={hovered.price > maxPrice * 0.55 ? { left: 56 } : { right: 20 }}
         >
           <div className="font-semibold text-zinc-900 dark:text-white">

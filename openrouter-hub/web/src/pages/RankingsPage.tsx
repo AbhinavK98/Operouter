@@ -386,8 +386,8 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
       : `${activeModality.charAt(0).toUpperCase() + activeModality.slice(1)} Model Rankings`;
 
   const subtitleLabel = isEmbeddings
-    ? 'Live rankings based on real usage data from developers producing vector embeddings through OpenRouter.'
-    : `Live ${activeModality} rankings by real-world usage processed through OpenRouter's public catalog and telemetry.`;
+    ? 'Live rankings based on real usage data from developers producing vector embeddings through SwitchAI.'
+    : `Live ${activeModality} rankings by real-world usage processed through SwitchAI's public catalog and telemetry.`;
 
   const catalogLinkTarget =
     activeModality === 'routers' || activeModality === 'batch'
@@ -398,9 +398,9 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
     BENCHMARK_METRICS.find((m) => m.key === benchMetric)?.label ?? 'Intelligence Index';
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#080A0C] dark:text-[#FCFCFE]">
+    <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#07090E] dark:text-[#FCFCFE]">
       {/* Top Horizontal Modality Tabs */}
-      <div className="border-b border-zinc-200 bg-white/95 dark:border-white/[0.08] dark:bg-[#09090B]/95">
+      <div className="border-b border-zinc-200 bg-white/95 dark:border-white/[0.08] dark:bg-[#07090E]/95">
         <div className="mx-auto flex max-w-[1280px] items-center gap-6 overflow-x-auto px-4 sm:px-6">
           {MODALITY_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -488,14 +488,14 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                   {isEmbeddings
-                    ? `Weekly embedding ${embedMetric} across OpenRouter`
-                    : `Weekly ${activeModality} usage across OpenRouter`}
+                    ? `Weekly embedding ${embedMetric} across SwitchAI`
+                    : `Weekly ${activeModality} usage across SwitchAI`}
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 {isEmbeddings && (
-                  <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111418]">
+                  <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111622]">
                     {(['requests', 'tokens'] as const).map((m) => (
                       <button
                         key={m}
@@ -513,7 +513,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   </div>
                 )}
 
-                <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111418]">
+                <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111622]">
                   {(['linear', 'log'] as const).map((s) => (
                     <button
                       key={s}
@@ -532,7 +532,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D111A]">
               {loading && topChartModels.length === 0 ? (
                 <div className="h-60 rounded skeleton-shimmer" />
               ) : topChartModels.length === 0 ? (
@@ -600,7 +600,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   {isEmbeddings ? 'Embedding Leaderboard' : 'Leaderboard'}
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Compare the most popular models on OpenRouter. Click any model for live specs &amp; telemetry.
+                  Compare the most popular models on SwitchAI. Click any model for live specs &amp; telemetry.
                 </p>
               </div>
 
@@ -611,7 +611,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                       aria-label="Filter by weights"
                       value={opennessFilter}
                       onChange={(e) => setOpennessFilter(e.target.value as 'all' | 'open' | 'closed')}
-                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                     >
                       <option value="all">All models</option>
                       <option value="open">Open weights</option>
@@ -626,7 +626,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                     aria-label="Sort leaderboard"
                     value={sortWindow}
                     onChange={(e) => setSortWindow(e.target.value as 'usage' | 'growth' | 'newest')}
-                    className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                    className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                   >
                     <option value="usage">This Week</option>
                     <option value="growth">Trending Growth</option>
@@ -722,7 +722,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   Top models by category
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Real category rankings reported in OpenRouter&apos;s public catalog feed.
+                  Real category rankings indexed in the live SwitchAI catalog feed.
                 </p>
               </div>
 
@@ -746,7 +746,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                 })}
               </div>
 
-              <div className="grid grid-cols-1 gap-2 rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 dark:border-white/10 dark:bg-[#0D1014] md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 dark:border-white/10 dark:bg-[#0D111A] md:grid-cols-2">
                 {categoryModels.map(({ model, rank, volume }) => (
                   <Link
                     key={`${selectedCategory}-${model.id}`}
@@ -784,7 +784,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   Compare {activeModality} {metricUnit} share by model author.
                 </p>
               </div>
-              <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111418]">
+              <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111622]">
                 {(['absolute', 'percentage'] as const).map((m) => (
                   <button
                     key={m}
@@ -802,7 +802,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D111A]">
               {/* Stacked single bar */}
               <div className="flex h-8 w-full overflow-hidden rounded-lg bg-zinc-200 dark:bg-white/[0.06]">
                 {marketShare.rows.map((r) => (
@@ -862,7 +862,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                     Share of {activeModality} usage across open-weight (published Hugging Face weights) vs closed-weight models.
                   </p>
                 </div>
-                <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111418]">
+                <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5 dark:border-white/10 dark:bg-[#111622]">
                   {(['absolute', 'percentage'] as const).map((m) => (
                     <button
                       key={m}
@@ -880,7 +880,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                 </div>
               </div>
 
-              <div className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+              <div className="space-y-4 rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D111A]">
                 <div className="flex h-8 w-full overflow-hidden rounded-lg bg-zinc-200 dark:bg-white/[0.06]">
                   <div
                     style={{ width: `${openClosedSplit.openPct}%` }}
@@ -894,7 +894,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs dark:border-white/10 dark:bg-[#111418]">
+                  <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs dark:border-white/10 dark:bg-[#111622]">
                     <span className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
                       <span className="h-2.5 w-2.5 rounded-full bg-[var(--brand)]" />
                       Open-weight ({openClosedSplit.openCount} models)
@@ -905,7 +905,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                         : `${formatTokensCompact(openClosedSplit.openVol)}`}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs dark:border-white/10 dark:bg-[#111418]">
+                  <div className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs dark:border-white/10 dark:bg-[#111622]">
                     <span className="flex items-center gap-2 font-medium text-zinc-900 dark:text-zinc-100">
                       <span className="h-2.5 w-2.5 rounded-full bg-zinc-500" />
                       Closed-weight ({openClosedSplit.closedCount} models)
@@ -947,7 +947,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                       aria-label="Benchmark index"
                       value={benchMetric}
                       onChange={(e) => setBenchMetric(e.target.value)}
-                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                      className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                     >
                       {BENCHMARK_METRICS.map((m) => (
                         <option key={m.key} value={m.key}>
@@ -971,7 +971,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                       }`}
                     >
                       <span
-                        className={`block h-3 w-3 rounded-full bg-white transition-transform dark:bg-[#09090B] ${
+                        className={`block h-3 w-3 rounded-full bg-white transition-transform dark:bg-[#07090E] ${
                           showPareto ? 'translate-x-3' : 'translate-x-0'
                         }`}
                       />
@@ -981,7 +981,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D1014]">
+              <div className="rounded-xl border border-zinc-200 bg-zinc-50/40 p-5 dark:border-white/10 dark:bg-[#0D111A]">
                 <BenchmarkScatterChart
                   models={models}
                   metricKey={benchMetric}
@@ -1032,7 +1032,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   Fastest models
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Compare live P50 endpoint speed across providers on OpenRouter.
+                  Compare live P50 endpoint speed across providers on SwitchAI.
                 </p>
               </div>
               <div className="relative">
@@ -1040,7 +1040,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   aria-label="Speed metric"
                   value={perfMetric}
                   onChange={(e) => setPerfMetric(e.target.value as 'throughput' | 'latency')}
-                  className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111418] dark:text-zinc-100"
+                  className="h-8 appearance-none rounded-md border border-zinc-200 bg-white pl-3 pr-8 text-xs font-medium text-zinc-800 dark:border-white/10 dark:bg-[#111622] dark:text-zinc-100"
                 >
                   <option value="throughput">Highest throughput</option>
                   <option value="latency">Lowest latency</option>
@@ -1055,7 +1055,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                   <Link
                     key={`fast-${m.id}`}
                     to={`/models/${m.id}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span className="w-5 shrink-0 font-mono text-xs text-zinc-400">
@@ -1102,7 +1102,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                 <Link
                   key={`ctx-${m.id}`}
                   to={`/models/${m.id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="w-5 shrink-0 font-mono text-xs text-zinc-400">
@@ -1134,7 +1134,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                     Top Apps
                   </h2>
                   <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                    Highest-volume public apps aggregated across top active OpenRouter models.
+                    Highest-volume public apps aggregated across top active SwitchAI models.
                   </p>
                 </div>
                 <Link
@@ -1160,7 +1160,7 @@ export function RankingsPage({ models, stats, loading }: RankingsPageProps) {
                       href={app.url || '/apps'}
                       target={app.url ? '_blank' : undefined}
                       rel={app.url ? 'noreferrer' : undefined}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D1014] dark:hover:border-white/20"
+                      className="flex items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/40 px-3.5 py-2.5 transition-colors hover:border-zinc-300 dark:border-white/[0.08] dark:bg-[#0D111A] dark:hover:border-white/20"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="w-5 shrink-0 font-mono text-xs text-zinc-400">

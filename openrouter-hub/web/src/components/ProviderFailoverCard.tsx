@@ -118,7 +118,7 @@ export function ProviderFailoverCard({
   const activeCol = Math.min(cursor, TOTAL_BLOCKS - 1);
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-white/10 dark:bg-[#0B0C0E]">
+    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-white/10 dark:bg-[#0A0E17]">
       <div className="mb-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-medium text-zinc-900 dark:text-zinc-200">
           <span>Providers</span>
@@ -214,11 +214,11 @@ export function ProviderFailoverCard({
             );
           })}
 
-          {/* Through OpenRouter aggregate sweep — 100% solid green left-to-right */}
+          {/* Through SwitchAI aggregate sweep — 100% solid green left-to-right */}
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-semibold text-zinc-900 dark:text-white">
-                Through OpenRouter
+                Through SwitchAI
               </span>
               <span className="font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                 100% continuous
