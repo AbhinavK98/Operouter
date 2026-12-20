@@ -233,15 +233,28 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const coreRef = useRef<SVGGElement>(null);
+  const ringRefs = useRef<Map<string, SVGEllipseElement>>(new Map());
   const groupRefs = useRef<Map<string, SVGGElement>>(new Map());
   const phaseRef = useRef(0);
   const velocityRef = useRef(1);
+  const dragAngleRef = useRef(0);
+  const dragVelDegRef = useRef(0);
+  const tiltRef = useRef(0);
+  const tiltTargetRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const dragMovedRef = useRef(false);
+  const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const lastAngleRef = useRef(0);
+  const lastPointerTimeRef = useRef(0);
   const pausedRef = useRef(isPaused);
   const hoveredNodeIdRef = useRef<string | null>(null);
 
   const [hovered, setHovered] = useState<HoveredTarget | null>(null);
   const [pinned, setPinned] = useState<HoveredTarget | null>(null);
   const [popoverPx, setPopoverPx] = useState<{ x: number; y: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   const activeTarget = hovered ?? pinned;
   pausedRef.current = isPaused;
@@ -273,13 +286,39 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     return map;
   }, [providerModelsMap]);
 
-  const applyPositions = (phase: number) => {
+  const applyPositions = (phase: number, dragAngle: number, tilt: number, dragVel: number) => {
+    const ryScale = 1 + tilt;
+
+    for (let i = 0; i < HERO_RINGS.length; i += 1) {
+      const ring = HERO_RINGS[i];
+      const ell = ringRefs.current.get(ring.id);
+      if (ell) {
+        ell.setAttribute('ry', (ring.ry * ryScale).toFixed(2));
+      }
+    }
+
+    if (coreRef.current) {
+      const coreRot = Math.max(-14, Math.min(14, dragVel * 0.032));
+      const coreTiltY = tilt * 34;
+      coreRef.current.setAttribute(
+        'transform',
+        `translate(${(CX - 62).toFixed(2)}, ${(CY - 62 + coreTiltY).toFixed(2)}) rotate(${coreRot.toFixed(2)}, 62, 62)`,
+      );
+    }
+
     for (const node of LAB_NODES) {
       const ring = ringMap.get(node.ringId) ?? HERO_RINGS[0];
+      const ringIdx = HERO_RINGS.findIndex((r) => r.id === ring.id);
+      // Inner rings respond slightly faster than outer rings for lush 3D parallax
+      const dragWeight = 1 - Math.max(0, ringIdx) * 0.07;
       const rad =
-        ((node.angleDeg + phase * (360 / ring.durationSec) * ring.direction) * Math.PI) / 180;
+        ((node.angleDeg +
+          phase * (360 / ring.durationSec) * ring.direction +
+          dragAngle * dragWeight) *
+          Math.PI) /
+        180;
       const x = CX + ring.rx * Math.cos(rad);
-      const y = CY + ring.ry * Math.sin(rad);
+      const y = CY + ring.ry * ryScale * Math.sin(rad);
 
       const depth = (Math.sin(rad) + 1) / 2;
       const isActive = hoveredNodeIdRef.current === node.id;
@@ -298,7 +337,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
   };
 
   useEffect(() => {
-    applyPositions(phaseRef.current);
+    applyPositions(phaseRef.current, dragAngleRef.current, tiltRef.current, dragVelDegRef.current);
     if (shouldReduceMotion) return;
 
     let rafId = 0;
@@ -308,14 +347,26 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const target = pausedRef.current || hoveredNodeIdRef.current ? 0 : 1;
+      const target = pausedRef.current || hoveredNodeIdRef.current || isDraggingRef.current ? 0 : 1;
       velocityRef.current += (target - velocityRef.current) * Math.min(1, dt * 5.5);
 
       if (velocityRef.current > 0.001) {
         phaseRef.current += dt * velocityRef.current;
       }
 
-      applyPositions(phaseRef.current);
+      if (!isDraggingRef.current) {
+        if (Math.abs(dragVelDegRef.current) > 0.15) {
+          dragAngleRef.current += dragVelDegRef.current * dt;
+          dragVelDegRef.current *= Math.exp(-dt * 2.4);
+        } else {
+          dragVelDegRef.current = 0;
+        }
+        // Gentle spring-back toward neutral ring tilt
+        tiltTargetRef.current *= Math.exp(-dt * 1.4);
+      }
+      tiltRef.current += (tiltTargetRef.current - tiltRef.current) * Math.min(1, dt * 6);
+
+      applyPositions(phaseRef.current, dragAngleRef.current, tiltRef.current, dragVelDegRef.current);
       rafId = requestAnimationFrame(step);
     };
 
@@ -323,6 +374,106 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     return () => cancelAnimationFrame(rafId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldReduceMotion]);
+
+  const getOrbitCenterPx = (): { cx: number; cy: number } => {
+    const svg = svgRef.current;
+    if (svg) {
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        const pt = svg.createSVGPoint();
+        pt.x = CX;
+        pt.y = CY;
+        const screenPt = pt.matrixTransform(ctm);
+        return { cx: screenPt.x, cy: screenPt.y };
+      }
+    }
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return { cx: 0, cy: 0 };
+    return { cx: rect.left + rect.width * 0.675, cy: rect.top + rect.height * 0.5 };
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Allow normal click behavior on popover card buttons/links
+    if ((e.target as HTMLElement)?.closest('[data-orbit-popover="true"]')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    isDraggingRef.current = true;
+    dragMovedRef.current = false;
+    dragStartRef.current = { x: e.clientX, y: e.clientY };
+    const { cx, cy } = getOrbitCenterPx();
+    lastAngleRef.current = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+    lastPointerTimeRef.current = performance.now();
+    dragVelDegRef.current = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!isDraggingRef.current) {
+      if (rect && rect.height > 0) {
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltTargetRef.current = Math.max(-0.08, Math.min(0.08, ny * 0.14));
+      }
+      return;
+    }
+
+    const totalDist = Math.hypot(
+      e.clientX - dragStartRef.current.x,
+      e.clientY - dragStartRef.current.y,
+    );
+    if (!dragMovedRef.current && totalDist > 5) {
+      dragMovedRef.current = true;
+      setDragging(true);
+      setHovered(null);
+      setPinned(null);
+      setPopoverPx(null);
+      onHoverChange?.(null);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture failure on synthetic events
+      }
+    }
+
+    const now = performance.now();
+    const dt = Math.max(0.008, (now - lastPointerTimeRef.current) / 1000);
+    lastPointerTimeRef.current = now;
+
+    const { cx, cy } = getOrbitCenterPx();
+    const curAngle = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+    let dTheta = curAngle - lastAngleRef.current;
+    // Unwrap across ±180° seam so full circles stay seamless
+    if (dTheta > 180) dTheta -= 360;
+    if (dTheta < -180) dTheta += 360;
+    lastAngleRef.current = curAngle;
+
+    // Clamp spikes when dragging directly across the center pole
+    const clampedDelta = Math.max(-22, Math.min(22, dTheta));
+    dragAngleRef.current += clampedDelta;
+
+    const instVel = Math.max(-420, Math.min(420, clampedDelta / dt));
+    dragVelDegRef.current = dragVelDegRef.current * 0.35 + instVel * 0.65;
+
+    if (rect && rect.height > 0) {
+      const dyNorm = (e.clientY - dragStartRef.current.y) / rect.height;
+      tiltTargetRef.current = Math.max(-0.22, Math.min(0.22, dyNorm * 0.35));
+    }
+    if (shouldReduceMotion) {
+      applyPositions(phaseRef.current, dragAngleRef.current, tiltTargetRef.current, dragVelDegRef.current);
+    }
+  };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    setDragging(false);
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore release failure
+    }
+  };
 
   const computePopoverPx = (el: SVGGElement | SVGCircleElement) => {
     const parentRect = containerRef.current?.getBoundingClientRect();
@@ -340,6 +491,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     model: CatalogModel | undefined,
     el: SVGGElement | SVGCircleElement,
   ) => {
+    if (isDraggingRef.current) return;
     setHovered({ node, satelliteIdx, model });
     onHoverChange?.(model ? stripPrefix(model.name) : node.label);
     computePopoverPx(el);
@@ -353,6 +505,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
     el: SVGGElement | SVGCircleElement,
   ) => {
     e.stopPropagation();
+    if (dragMovedRef.current) return;
     // First click pins & shows exact molecule info popover; clicking the already-pinned model opens its page
     if (
       pinned &&
@@ -368,6 +521,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
   };
 
   const clearSelection = () => {
+    if (dragMovedRef.current) return;
     setHovered(null);
     setPinned(null);
     setPopoverPx(null);
@@ -377,7 +531,17 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 overflow-hidden"
+      style={{ touchAction: 'pan-y' }}
+      className={`absolute inset-0 select-none overflow-hidden ${
+        dragging ? 'cursor-grabbing' : 'cursor-grab'
+      }`}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onPointerLeave={() => {
+        if (!isDraggingRef.current) tiltTargetRef.current = 0;
+      }}
       onClick={clearSelection}
     >
       {/* Atmospheric cyan-indigo sheen centered behind sculpted SwitchAI emblem */}
@@ -391,6 +555,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
       />
 
       <svg
+        ref={svgRef}
         className="h-full w-full"
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         preserveAspectRatio="xMidYMid slice"
@@ -421,6 +586,10 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
         {HERO_RINGS.map((ring) => (
           <ellipse
             key={ring.id}
+            ref={(el) => {
+              if (el) ringRefs.current.set(ring.id, el);
+              else ringRefs.current.delete(ring.id);
+            }}
             cx={CX}
             cy={CY}
             rx={ring.rx}
@@ -433,7 +602,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
         ))}
 
         {/* Frameless sculpted metallic SwitchAI dual-arrow emblem */}
-        <g transform={`translate(${CX - 62}, ${CY - 62})`} pointerEvents="none">
+        <g ref={coreRef} transform={`translate(${CX - 62}, ${CY - 62})`} pointerEvents="none">
           <defs>
             <linearGradient id="saCoreAccent" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor={brandHex} />
@@ -679,6 +848,7 @@ export function HeroOrbitStage({ models, isPaused, darkMode = true, onHoverChang
               }`}
             >
               <motion.div
+                data-orbit-popover="true"
                 initial={{ opacity: 0, y: placeBelow ? -6 : 6, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: placeBelow ? -4 : 4, scale: 0.96 }}

@@ -261,6 +261,9 @@ export function HomePage({
                 <Terminal className="h-2.5 w-2.5" />
                 Open in VS Code
               </a>
+              <span className="hidden text-[10px] text-zinc-400 dark:text-zinc-500 sm:inline">
+                · Drag orbit to rotate
+              </span>
             </div>
           </div>
         </div>
