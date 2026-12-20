@@ -1,0 +1,39 @@
+id: pr-review
+version: "1.0.0"
+description: Multi-step PR review workflow with fallback models and JSON schema validation
+inputs:
+  diff:
+    type: string
+    required: true
+    description: Unified git diff to summarize and review
+  strictness:
+    type: string
+    default: standard
+    description: Review depth (quick | standard | strict)
+steps:
+  - id: summarize
+    model: openai/gpt-4o-mini
+    fallbacks:
+      - deepseek/deepseek-chat
+    prompt: "Summarize this diff ({{inputs.strictness}} mode):\n\n{{inputs.diff}}"
+    outputFormat: text
+  - id: critique
+    model: anthropic/claude-3.7-sonnet
+    fallbacks:
+      - openai/gpt-4o
+    dependsOn:
+      - summarize
+    prompt: "Return JSON findings for this summary:\n\n{{steps.summarize.output}}"
+    outputFormat: json
+    outputSchema:
+      type: object
+      required: [severity, issues]
+      properties:
+        severity:
+          type: string
+          enum: [low, medium, high]
+        issues:
+          type: array
+          items:
+            type: string
+      additionalProperties: false

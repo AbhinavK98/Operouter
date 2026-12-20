@@ -1,0 +1,142 @@
+{
+  "name": "openrouter-hub",
+  "displayName": "OpenRouter Hub",
+  "description": "Browse 300+ OpenRouter AI models, swap active models in 1 second, and run Explain/Refactor/Test actions in VS Code.",
+  "version": "1.0.0",
+  "publisher": "openrouter-hub",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openrouterHub",
+          "title": "OpenRouter Hub",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "openrouterHub": [
+        {
+          "type": "webview",
+          "id": "openrouterHub.catalogView",
+          "name": "Model Catalog"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openrouterHub.setApiKey",
+        "title": "OpenRouter Hub: Set API Key"
+      },
+      {
+        "command": "openrouterHub.selectModel",
+        "title": "OpenRouter Hub: Select Active Model"
+      },
+      {
+        "command": "openrouterHub.refreshCatalog",
+        "title": "OpenRouter Hub: Refresh Model Catalog"
+      },
+      {
+        "command": "openrouterHub.explainCode",
+        "title": "OpenRouter Hub: Explain Selected Code"
+      },
+      {
+        "command": "openrouterHub.refactorCode",
+        "title": "OpenRouter Hub: Refactor Selected Code"
+      },
+      {
+        "command": "openrouterHub.generateTests",
+        "title": "OpenRouter Hub: Generate Unit Tests"
+      },
+      {
+        "command": "openrouterHub.pinModelOverride",
+        "title": "OpenRouter Hub: Pin Model Override for Session"
+      },
+      {
+        "command": "openrouterHub.openSpendMenu",
+        "title": "OpenRouter Hub: Open Spend Guard Menu"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "openrouterHub.explainCode",
+          "when": "editorHasSelection",
+          "group": "navigation@10"
+        },
+        {
+          "command": "openrouterHub.refactorCode",
+          "when": "editorHasSelection",
+          "group": "navigation@11"
+        },
+        {
+          "command": "openrouterHub.generateTests",
+          "when": "editorHasSelection",
+          "group": "navigation@12"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OpenRouter Hub",
+      "properties": {
+        "openrouterHub.firebaseProjectId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Firebase Project ID to read synced catalog_chunks via Firestore REST API. Leave blank to fetch directly from OpenRouter's public catalog API."
+        },
+        "openrouterHub.gatewayUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Optional OpenRouter Hub Gateway base URL (e.g. http://localhost:8787/v1) for atomic spend guards and automated downgrade transparency."
+        },
+        "openrouter.routingRules": {
+          "type": "array",
+          "default": [],
+          "description": "Declarative context-aware routing rules evaluated by priority before falling back to the default model."
+        },
+        "openrouter.defaultBudgetUsd": {
+          "type": "number",
+          "default": 5.0,
+          "description": "Session budget displayed by the VS Code Spend Guard status bar."
+        },
+        "openrouter.warningThresholdPct": {
+          "type": "number",
+          "default": 80,
+          "description": "Percentage of budget at which Spend Guard enters warning state and triggers soft downgrades."
+        },
+        "openrouter.hardThresholdPct": {
+          "type": "number",
+          "default": 100,
+          "description": "Percentage of budget at which Spend Guard enters critical state and blocks over-budget requests."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.3.2",
+    "typescript": "^5.8.2"
+  }
+}

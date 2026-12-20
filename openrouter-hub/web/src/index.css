@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    /* Light mode brand accent: vivid electric violet (matches openrouter.ai light mode) */
+    --brand: #6318ff;
+    --brand-hover: #5312db;
+    --brand-fg: #ffffff;
+    --brand-soft: rgba(99, 24, 255, 0.1);
+    --brand-border: rgba(99, 24, 255, 0.35);
+  }
+
+  .dark {
+    /* Dark mode brand accent: acid lime (matches openrouter.ai dark mode) */
+    --brand: #c4f042;
+    --brand-hover: #b8e630;
+    --brand-fg: #09090b;
+    --brand-soft: rgba(196, 240, 66, 0.12);
+    --brand-border: rgba(196, 240, 66, 0.4);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-zinc-300 dark:bg-zinc-700;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-400 dark:bg-zinc-600;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(161, 161, 170, 0.1) 25%,
+    rgba(161, 161, 170, 0.2) 50%,
+    rgba(161, 161, 170, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}

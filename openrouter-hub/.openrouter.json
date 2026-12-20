@@ -1,0 +1,41 @@
+{
+  "defaultModel": "openai/gpt-4o-mini",
+  "downgradeChain": [
+    "anthropic/claude-3.7-sonnet",
+    "openai/gpt-4o",
+    "deepseek/deepseek-chat",
+    "openai/gpt-4o-mini"
+  ],
+  "budget": {
+    "sessionUsd": 5.0,
+    "dailyUsd": 10.0,
+    "monthlyUsd": 50.0,
+    "warningPct": 80,
+    "hardPct": 100
+  },
+  "routingRules": [
+    {
+      "id": "ts-errors-deep-refactor",
+      "priority": 100,
+      "match": {
+        "globs": ["src/**/*.{ts,tsx}"],
+        "languages": ["typescript", "typescriptreact"],
+        "minDiagnostics": 2,
+        "taskIntent": ["refactor", "review"]
+      },
+      "model": "anthropic/claude-3.7-sonnet",
+      "fallbackModels": ["openai/gpt-4o", "deepseek/deepseek-chat"],
+      "reason": "Escalate to flagship model when refactoring files with diagnostics"
+    },
+    {
+      "id": "fast-unit-tests",
+      "priority": 50,
+      "match": {
+        "maxTokens": 1500,
+        "taskIntent": "tests"
+      },
+      "model": "openai/gpt-4o-mini",
+      "reason": "Use fast, low-cost model for compact unit test generation"
+    }
+  ]
+}

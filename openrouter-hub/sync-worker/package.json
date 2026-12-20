@@ -1,0 +1,21 @@
+{
+  "name": "openrouter-hub-sync-worker",
+  "version": "1.0.0",
+  "description": "Zero-cost scheduled sync worker fetching OpenRouter's public catalog into Firebase Firestore",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/sync.js",
+    "sync": "tsx src/sync.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
